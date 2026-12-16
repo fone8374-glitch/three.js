@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject and object questions</title>
+<meta name="claude:search" content="A playful classroom slide deck that teaches subject and object questions, such as Who stole the chocolates? and What did the raccoon steal?, to young English learners. The teacher steps through theater-styled slides with color-coded grammar, a question machine, a listening scene, workbook exercises and story riddles. It ends with a team board game where detectives chase a masked raccoon across a night-time town. Also an ESL grammar lesson, interactive whiteboard presentation or EFL classroom game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --velvet:#6b1434;--velvet-d:#4a0b23;--velvet-l:#8f2550;
+  --ink:#2b0f2e;--ink2:#5b3a5e;
+  --stage:#fbe9f0;--paper:#fffafc;--line:#eccadb;--blush:#f6d5e2;
+  --gold:#ffc23d;--gold-d:#8a5a00;
+  --subj:#1a62c7;--subj-bg:#e2eeff;--subj-l:#9cc0f5;
+  --obj:#0e7a47;--obj-bg:#d9f3e5;--obj-l:#8fd3ae;
+  --qw:#c8234b;--qw-bg:#ffe1e8;
+  --aux:#f2a900;--aux-bg:#fff0c7;
+  --ok:#0e7a47;--bad:#c8234b;
+  --night:#161039;
+  --display:'Shrikhand','Arial Rounded MT Bold','Trebuchet MS',sans-serif;
+  --text:'Andika','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --t-title:clamp(30px,min(3.7vw,6.5vh),72px);
+  --t-xl:clamp(23px,min(2.75vw,4.85vh),54px);
+  --t-lg:clamp(19px,min(1.95vw,3.45vh),38px);
+  --t-md:clamp(17px,min(1.5vw,2.65vh),29px);
+  --t-sm:clamp(15px,min(1.15vw,2.05vh),22px);
+  --r:clamp(10px,1.1vw,20px);
+  --pad:clamp(14px,2.5vw,48px);
+  --gap:clamp(10px,min(1.4vw,2.4vh),26px);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:400 var(--t-md)/1.4 var(--text);color:var(--ink);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 4%,transparent 96%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,#55102c 0,#7d1b42 20px,#55102c 40px);}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top :focus-visible,.foot :focus-visible,.dark :focus-visible{outline-color:var(--gold)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- frame ---------- */
+.top{position:relative;z-index:6;display:flex;align-items:center;gap:clamp(8px,1vw,16px);padding:8px clamp(10px,2vw,28px) 10px;background:linear-gradient(#83204a,#5e1030);color:#ffe9f1;box-shadow:0 3px 0 var(--gold)}
+.top::after{content:'';position:absolute;left:0;right:0;top:calc(100% + 3px);height:14px;background:radial-gradient(circle at 50% 0,#5e1030 10px,transparent 11px) 0 0/22px 14px repeat-x;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap;font-size:var(--t-sm)}
+.brand svg{width:36px;height:36px}
+.act{font-size:var(--t-sm);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{flex:1;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding-inline:8px}
+.dots button{width:13px;height:13px;border-radius:50%;border:2px solid #ffd5e4;background:transparent;padding:0}
+.dots button.on{background:var(--gold);border-color:var(--gold)}
+.dots button.done{background:#ffd5e4}
+.tools{display:flex;gap:6px;margin-left:auto}
+.tb{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border-radius:12px;border:2px solid rgba(255,220,233,.45);background:rgba(0,0,0,.18);color:#ffe9f1;font-size:var(--t-sm);font-weight:700}
+.tb[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tb .lbl{white-space:nowrap}
+#clock{font-variant-numeric:tabular-nums}
+#clock.ring{animation:pulse .5s 6 alternate}
+@keyframes pulse{to{background:#fff;color:var(--velvet)}}
+
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 40px;background:var(--stage);border-radius:var(--r) var(--r) 0 0;box-shadow:inset 0 22px 26px -20px rgba(43,15,46,.45);position:relative;z-index:1}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;position:relative;padding:calc(var(--pad)*.8) var(--pad) calc(var(--pad)*.7);display:flex;flex-direction:column}
+.slide>.wrap{width:100%;max-width:1560px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
+
+.foot{position:relative;display:flex;align-items:center;gap:12px;padding:10px clamp(10px,2vw,28px);background:linear-gradient(#3d0b21,#260512);color:#ffe9f1}
+.foot::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:radial-gradient(circle,#ffd76a 0 3px,rgba(255,215,106,.25) 4px,transparent 7px) 0 0/34px 8px repeat-x}
+.nav{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:#ffe9f1;font-weight:700;font-size:var(--t-sm)}
+.nav.next{background:var(--gold);color:var(--ink);margin-left:auto}
+.nav:disabled{opacity:.35;cursor:default}
+.count{font-size:var(--t-sm);font-variant-numeric:tabular-nums;opacity:.9;text-align:center;flex:1}
+
+/* panels */
+.pop{position:fixed;z-index:30;top:72px;right:clamp(10px,2vw,28px);width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 160px);overflow:auto;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 18px 40px rgba(30,5,20,.35);font-size:17px}
+.pop h3{font:400 24px/1.1 var(--display);color:var(--velvet);margin-bottom:10px}
+.prog ol{list-style:none;margin:0;padding:0}
+.prog .actname{font-weight:700;color:var(--ink2);font-size:14px;margin:12px 0 4px}
+.prog button{display:flex;width:100%;text-align:left;gap:10px;align-items:baseline;padding:8px 10px;border:0;border-radius:10px;background:transparent;font-size:17px}
+.prog button:hover{background:var(--blush)}
+.prog button.on{background:var(--velvet);color:#fff}
+.prog .n{font-variant-numeric:tabular-nums;opacity:.7;width:1.6em;flex:none}
+.timerpop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.notes{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:84px;width:min(920px,calc(100vw - 24px));max-height:40vh;overflow:auto;background:#fff8d6;color:#3b2a06;border:3px solid #3b2a06;border-radius:16px;padding:14px 20px 16px;font-size:18px;line-height:1.45;box-shadow:0 14px 34px rgba(30,5,20,.35)}
+.notes b{display:block;margin-bottom:4px}
+aside.tn{display:none}
+
+/* ---------- shared slide parts ---------- */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 18px;margin-bottom:var(--gap)}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;color:var(--velvet)}
+h2{font-size:var(--t-title)}
+.src{font-size:var(--t-sm);font-weight:700;color:var(--ink2);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:.25em .9em;white-space:nowrap}
+.task{font-size:var(--t-lg);font-weight:700;line-height:1.25;margin-bottom:var(--gap)}
+.muted{color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:calc(var(--gap)*1.4);align-items:start;flex:1}
+.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.paper{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);padding:calc(var(--gap)*1.1);box-shadow:6px 6px 0 var(--blush)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:48px;padding:.35em 1.05em;border-radius:999px;border:3px solid var(--ink);background:var(--paper);font-weight:700;font-size:var(--t-sm);line-height:1.15;text-align:center}
+.btn:hover{background:#fff}
+.btn.gold{background:var(--gold);border-color:var(--ink)}
+.btn.gold:hover{background:#ffcf61}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.sbtn{background:var(--subj);border-color:var(--subj);color:#fff}
+.btn.obtn{background:var(--obj);border-color:var(--obj);color:#fff}
+.btn.big{font-size:var(--t-md);min-height:60px;padding:.4em 1.4em}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.say{font-size:var(--t-md)}
+.ok-msg{color:var(--ok);font-weight:700}
+.bad-msg{color:var(--bad);font-weight:700}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.pop-in{animation:popin .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes popin{from{transform:scale(.7);opacity:0}}
+.reveal{visibility:hidden}
+.reveal.show{visibility:visible;animation:popin .35s cubic-bezier(.3,1.6,.6,1)}
+.tag{display:inline-flex;align-items:center;gap:.3em;border-radius:999px;padding:.12em .7em;font-size:var(--t-sm);font-weight:700;white-space:nowrap;border:2px solid currentColor}
+.tag.s{color:var(--subj);background:var(--subj-bg)}
+.tag.o{color:var(--obj);background:var(--obj-bg)}
+.s{color:var(--subj)}.o{color:var(--obj)}.q{color:var(--qw)}
+.hl-s{background:var(--subj-bg);color:var(--subj);border-radius:.25em;padding:0 .15em;font-weight:700}
+.hl-o{background:var(--obj-bg);color:var(--obj);border-radius:.25em;padding:0 .15em;font-weight:700}
+.hl-q{color:var(--qw);font-weight:700}
+.hl-x{background:var(--aux-bg);border-radius:.25em;padding:0 .15em;font-weight:700;color:#6b4600}
+.u{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.18em}
+.mark{background:linear-gradient(transparent 55%,#ffd76a 55%);padding:0 .08em}
+
+/* ---------- 1 title ---------- */
+.s-title{background:radial-gradient(ellipse 70% 70% at 70% 0%,rgba(255,246,200,.85),transparent 70%),var(--stage)}
+.title-stage{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--gap);align-items:center}
+.s-title h1{font-size:clamp(40px,min(6vw,10.5vh),124px);line-height:1}
+.lede{font-size:var(--t-xl);font-weight:700;margin-top:.35em;color:var(--ink)}
+.goal{font-size:var(--t-md);margin-top:.6em;max-width:30em}
+.ticket{display:inline-flex;margin-top:calc(var(--gap)*1.4);background:var(--gold);border-radius:14px;border:3px solid var(--ink);overflow:hidden;box-shadow:6px 6px 0 rgba(107,20,52,.25)}
+.ticket div{padding:.45em 1em;border-right:3px dashed var(--ink);display:flex;flex-direction:column}
+.ticket div:last-child{border-right:0}
+.ticket span{font-size:var(--t-sm);font-weight:700}
+.ticket b{font-size:var(--t-lg);line-height:1.1}
+.title-cta{margin-top:calc(var(--gap)*1.4)}
+.title-art{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:240px}
+.title-art .beam{position:absolute;inset:-20% 5% 0;background:conic-gradient(from 168deg at 50% 0%,transparent 0deg,rgba(255,240,170,.7) 10deg,rgba(255,240,170,.7) 24deg,transparent 34deg);pointer-events:none}
+.title-art .coon{position:relative;width:min(100%,520px,58vh);aspect-ratio:1;transform-origin:50% 100%;animation:peek 1.1s 1.5s both cubic-bezier(.3,1.4,.6,1)}
+@keyframes peek{from{transform:scale(.55) rotate(-6deg);opacity:0}}
+.title-art .floor{position:absolute;left:0;right:0;bottom:-6px;height:22px;border-radius:50%;background:rgba(107,20,52,.18)}
+.drapes{position:absolute;inset:0;overflow:hidden;z-index:20;pointer-events:none}
+.drape{position:absolute;top:0;bottom:0;width:51%;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#5c0f2f 0,#8b2149 30px,#5c0f2f 60px);transition:transform 1.5s cubic-bezier(.7,0,.3,1)}
+.drape.l{left:0}.drape.r{right:0}
+.opened .drape.l{transform:translateX(-101%)}.opened .drape.r{transform:translateX(101%)}
+
+/* ---------- 2 suspects ---------- */
+.lineup{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:end;padding:calc(var(--gap)*1.2) var(--gap) var(--gap);border-radius:var(--r);background:repeating-linear-gradient(#f3dbe5 0 2px,transparent 2px 46px),#fff4f8;border:3px solid var(--ink)}
+.suspect{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:transparent;padding:0;border-radius:16px}
+.suspect svg{width:auto;height:min(26vh,250px);max-width:100%;aspect-ratio:120/150;filter:drop-shadow(0 6px 0 rgba(43,15,46,.12))}
+.suspect.coon svg{aspect-ratio:1}
+.suspect .plate{background:var(--ink);color:#fff;font-weight:700;border-radius:10px;padding:.2em .8em;font-size:var(--t-sm);white-space:nowrap}
+.suspect:hover svg{transform:translateY(-4px)}
+.suspect svg{transition:transform .2s}
+.stamp{position:absolute;top:18%;left:50%;transform:translateX(-50%) rotate(-12deg);font:400 var(--t-lg)/1 var(--display);padding:.15em .5em;border:4px solid currentColor;border-radius:10px;background:rgba(255,255,255,.85);visibility:hidden;white-space:nowrap}
+.suspect.open .stamp{visibility:visible;animation:stampin .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes stampin{from{transform:translateX(-50%) rotate(-12deg) scale(2.2);opacity:0}}
+.stamp.alibi{color:var(--subj)}.stamp.guilty{color:var(--qw)}.stamp.some{color:#8a5a00;font-size:var(--t-md)}
+.bubble{margin-top:var(--gap);min-height:3.2em;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:.6em 1em;font-size:var(--t-md);position:relative}
+.bubble b{color:var(--velvet)}
+.qa{display:flex;flex-wrap:wrap;gap:.5em 2em;margin-top:var(--gap);font-size:var(--t-lg);font-weight:700}
+
+/* ---------- 3 underline ---------- */
+.pens{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:var(--gap)}
+.pen{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:.3em 1.1em .3em .5em;border-radius:999px;border:3px solid var(--ink);background:var(--paper);font-weight:700;font-size:var(--t-sm)}
+.pen i{display:block;width:46px;height:14px;border-radius:7px 2px 2px 7px;position:relative}
+.pen i::after{content:'';position:absolute;right:-12px;top:0;border:7px solid transparent;border-left:12px solid #f0c39d}
+.pen.blue i{background:var(--subj)}.pen.green i{background:var(--obj)}
+.pen[aria-pressed=true]{background:var(--ink);color:#fff;transform:translateY(-3px);box-shadow:0 6px 0 var(--blush)}
+.sentence{display:flex;flex-wrap:wrap;gap:.1em .25em;align-items:baseline;font-size:clamp(28px,min(4.4vw,7.4vh),86px);font-weight:700;line-height:1.3;margin:calc(var(--gap)*.5) 0 var(--gap);width:fit-content;max-width:100%;background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);padding:.15em .45em .25em;box-shadow:8px 8px 0 var(--blush)}
+.sentence>span{margin-left:-.2em}
+.wd{border:0;background:transparent;padding:0 .1em;border-radius:.2em;font-weight:700;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.12em;text-underline-offset:.16em;transition:text-decoration-color .2s}
+.wd:hover{background:rgba(255,215,106,.35)}
+.wd[data-mark=s]{text-decoration-color:var(--subj)}
+.wd[data-mark=o]{text-decoration-color:var(--obj)}
+.wd.right::after{content:'✓';display:inline-block;margin-left:.15em;color:var(--ok);font-size:.5em;text-decoration:none}
+.flow{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:start;gap:clamp(8px,1.2vw,22px);margin-top:var(--gap)}
+.flow .who{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:var(--t-sm);font-weight:700}
+.flow svg{width:clamp(70px,9vw,150px);height:auto;aspect-ratio:1}
+.flow .arrow{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:var(--t-md)}
+.flow .arrow span{display:block;width:clamp(60px,8vw,150px);height:6px;background:var(--ink);position:relative;border-radius:3px}
+.flow .arrow span::after{content:'';position:absolute;right:-6px;top:-9px;border:12px solid transparent;border-left:16px solid var(--ink)}
+.defs{display:grid;gap:10px;margin-top:var(--gap)}
+.defs p{font-size:var(--t-md)}
+
+/* ---------- 4 which question ---------- */
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:calc(var(--gap)*.9);border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);margin-bottom:var(--gap)}
+.qrow .qtext{font-size:var(--t-xl);font-weight:700;line-height:1.15}
+.qrow .picks{display:flex;gap:10px;flex-wrap:wrap}
+.qrow .ans{grid-column:1/-1;font-size:var(--t-md)}
+.qrow.ok{border-color:var(--ok);box-shadow:6px 6px 0 var(--obj-bg)}
+.letter{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;font-size:var(--t-sm);margin-right:.5em;vertical-align:.15em}
+.did-q{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:var(--t-lg);font-weight:700}
+
+/* ---------- 5 notebook ---------- */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);position:relative;box-shadow:8px 8px 0 var(--blush)}
+.book::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+.pg{padding:var(--gap) calc(var(--gap)*1.3);border-radius:var(--r);background:repeating-linear-gradient(transparent 0 calc(1.6em - 2px),#f1dbe5 calc(1.6em - 2px) 1.6em);display:flex;flex-direction:column;gap:calc(var(--gap)*.55)}
+.pg h3{font:400 var(--t-lg)/1.1 var(--display)}
+.pg.subj h3{color:var(--subj)}.pg.obj h3{color:var(--obj)}
+.pg .use{font-size:var(--t-sm)}
+.ex{font-size:var(--t-lg);font-weight:700;line-height:1.25}
+.ex small{display:block;font-size:var(--t-sm);font-weight:400;color:var(--ink2)}
+.formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.blk{display:inline-flex;align-items:center;justify-content:center;padding:.12em .5em;border-radius:10px;font-weight:700;font-size:var(--t-md);border:3px solid transparent;line-height:1.2}
+.blk.q{background:var(--qw-bg);color:var(--qw);border-color:var(--qw)}
+.blk.x{background:var(--aux-bg);color:#6b4600;border-color:var(--aux)}
+.blk.s{background:var(--subj-bg);color:var(--subj);border-color:var(--subj)}
+.blk.o{background:var(--obj-bg);color:var(--obj);border-color:var(--obj)}
+.blk.v{background:#fff;color:var(--ink);border-color:var(--ink)}
+.blk.p{background:#fff;color:var(--ink2);border-color:#cdb2c3}
+.plus{font-weight:700;color:var(--ink2)}
+.nb-note{font-size:var(--t-sm);font-weight:700;color:var(--ink2)}
+
+/* ---------- 6 machine ---------- */
+.mach{flex:1;display:flex;flex-direction:column;gap:var(--gap)}
+.picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.picker .btn{min-width:48px;padding-inline:.6em}
+.picker .num{font-weight:700;font-variant-numeric:tabular-nums;font-size:var(--t-sm);color:var(--ink2)}
+.belt{position:relative;background:#2b0f2e;border-radius:var(--r);padding:calc(var(--gap)*1.6) var(--gap) calc(var(--gap)*2.2);min-height:clamp(170px,26vh,300px);display:flex;align-items:center;justify-content:center}
+.belt::after{content:'';position:absolute;left:16px;right:16px;bottom:16px;height:12px;border-radius:6px;background:repeating-linear-gradient(90deg,#ffc23d 0 18px,#2b0f2e 18px 30px);opacity:.9}
+.blocks{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(8px,1vw,16px)}
+.mb{display:flex;flex-direction:column;align-items:center;gap:6px;will-change:transform}
+.mb .blk{font-size:clamp(22px,min(3.2vw,5.6vh),60px);border-width:4px;border-radius:14px;padding:.12em .45em;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.mb .role{font-size:var(--t-sm);font-weight:700;color:#f6d5e2;white-space:nowrap}
+.mb.new{animation:drop .55s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+.mb.flip .blk{animation:flip .5s}
+@keyframes flip{50%{transform:rotateX(90deg)}}
+.mark-q{font-size:clamp(22px,min(3.2vw,5.6vh),60px);font-weight:700;color:#fff;align-self:flex-start;padding-top:.1em}
+.mb[data-k=end]{margin-left:calc(-1 * clamp(4px,.6vw,12px))}
+.mctl{display:flex;flex-wrap:wrap;gap:12px}
+.mout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.rule,.answer{font-size:var(--t-md);border-radius:var(--r);padding:.7em 1em;border:3px solid var(--ink);background:var(--paper);min-height:3.4em}
+.answer{font-size:var(--t-lg);font-weight:700}
+.answer .who{color:var(--ink2);font-size:var(--t-sm);font-weight:700;display:block}
+
+/* ---------- 7 mistakes ---------- */
+.cards4{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.mcard{border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);padding:calc(var(--gap)*.9);display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.mcard .mq{font-size:var(--t-xl);font-weight:700;line-height:1.15}
+.mcard .row .btn{min-width:110px}
+.mcard .fix{font-size:var(--t-md)}
+.mcard.ok{border-color:var(--ok)}
+.mcard.done .mq{color:var(--ink2)}
+.verdict{font-weight:700}
+
+/* ---------- 8/9 scene ---------- */
+.scene-wrap{position:relative;border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#efe1fb}
+.scene{width:100%;height:auto;aspect-ratio:8/5}
+.hot{fill:transparent;cursor:pointer}
+.hot:hover,.hot:focus-visible{fill:rgba(255,215,106,.28);outline:none;stroke:var(--gold);stroke-width:4}
+.hot.found{fill:rgba(14,122,71,.15);stroke:var(--ok);stroke-width:5}
+.hot.miss{fill:rgba(200,35,75,.2);stroke:var(--bad);stroke-width:5}
+.lpanel{display:flex;flex-direction:column;gap:var(--gap)}
+.qbox{border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);padding:calc(var(--gap)*.9);display:flex;flex-direction:column;gap:12px}
+.qnum{font-size:var(--t-sm);font-weight:700;color:var(--ink2)}
+.qbig{font-size:var(--t-xl);font-weight:700;line-height:1.15;min-height:1.2em}
+.qbig.hidden-q{color:transparent;background:repeating-linear-gradient(90deg,#ecd3df 0 .9em,transparent .9em 1.2em);border-radius:8px}
+.track-tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-sm);background:var(--ink);color:#fff;border-radius:999px;padding:.25em .9em}
+.dotsq{display:flex;gap:8px}
+.dotsq i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink)}
+.dotsq i.on{background:var(--gold)}.dotsq i.done{background:var(--ok);border-color:var(--ok)}
+.summary{display:grid;gap:6px;font-size:var(--t-md)}
+.summary div{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.cover{position:absolute;inset:0;display:flex;pointer-events:none}
+.cover i{flex:1;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 30%,transparent 70%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,#5c0f2f 0,#8b2149 26px,#5c0f2f 52px);transition:transform 1s cubic-bezier(.7,0,.3,1)}
+.cover i:first-child{transform:translateX(-101%)}.cover i:last-child{transform:translateX(101%)}
+.covered .cover i{transform:none}
+.covered .cover{pointer-events:auto}
+.count-big{position:absolute;right:14px;top:12px;background:var(--ink);color:#fff;font-weight:700;font-size:var(--t-lg);border-radius:14px;padding:.1em .6em;font-variant-numeric:tabular-nums}
+.prompts{display:flex;flex-wrap:wrap;gap:10px}
+.prompt{background:#fff3d6;border:3px solid #e59a2f;border-radius:12px;padding:.05em .6em;font-weight:700;font-size:var(--t-sm)}
+.qcard{border:3px dashed var(--ink);border-radius:var(--r);background:var(--paper);padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:8px}
+.qcard .qbig{font-size:var(--t-lg)}
+.tag:empty{display:none}
+
+/* ---------- AB slides ---------- */
+.review{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:calc(var(--gap)*1.4);align-items:start}
+.clip .cov{float:right;width:clamp(96px,22%,170px);height:auto;aspect-ratio:3/4;margin:0 0 .4em .8em;border:3px solid var(--ink);border-radius:6px;transform:rotate(4deg);box-shadow:4px 4px 0 var(--blush)}
+.clip p{line-height:1.45}
+.clip{background:#fffdf3;border:3px solid var(--ink);border-radius:6px;padding:.7em 1em;font-size:var(--t-md);transform:rotate(-1deg);box-shadow:6px 6px 0 var(--blush);margin-top:6px}
+.clip h3{font:700 var(--t-md)/1.2 var(--text);border-bottom:3px solid var(--ink);margin-bottom:.4em;padding-bottom:.2em}
+.mtable{display:grid;gap:10px}
+.mline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:.35em .6em .35em .9em;font-size:var(--t-md);font-weight:700}
+.slot{min-width:58px;min-height:48px;border-radius:12px;border:3px dashed var(--ink2);background:#fff;font-weight:700;font-size:var(--t-md)}
+.slot.filled{border-style:solid;border-color:var(--ink)}
+.slot.right{border-color:var(--ok);background:var(--obj-bg);color:var(--ok)}
+.slot.wrong{border-color:var(--bad);background:var(--qw-bg);color:var(--bad)}
+.slot.so[data-v=S]{color:var(--subj)}.slot.so[data-v=O]{color:var(--obj)}
+.choices{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:var(--t-md);margin:.5em 0}
+.choices span b{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:#fff;font-size:.8em;margin-right:.35em}
+.lines3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);flex:1}
+.lcard{border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);padding:calc(var(--gap)*.9);display:flex;flex-direction:column;gap:12px}
+.lcard .st{font-size:var(--t-md);font-weight:700;padding-bottom:.5em;border-bottom:3px dotted var(--line)}
+.fq{font-size:var(--t-md);line-height:1.5}
+.fq .slot{min-width:3.6em;min-height:44px;font-size:var(--t-md);vertical-align:middle;margin-right:.2em}
+.fq .a{display:block;color:var(--ok);font-weight:700;min-height:1.5em}
+.ctx{font-size:var(--t-md);margin-bottom:var(--gap)}
+.puzzle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--gap)*1.4);align-items:start}
+.clue{font-size:var(--t-md);font-weight:700;line-height:1.4;background:#fffdf3;border:3px solid var(--ink);border-radius:var(--r);padding:.5em .8em}
+.loop{position:relative;width:min(100%,560px,calc(46vh * 1.25));aspect-ratio:1.25;margin:0 auto}
+.loop svg.arrows{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.node .ph{width:clamp(48px,min(5vw,8vh),80px);height:clamp(48px,min(5vw,8vh),80px);border-radius:50%;display:grid;place-items:center;background:var(--paper);border:3px solid var(--ink)}
+.node .ph svg{width:55%;height:55%}
+.node.fixed .ph{background:var(--qw);color:#fff;border-color:var(--qw)}
+.node .nm{font-weight:700;font-size:var(--t-md);background:var(--qw);color:#fff;border-radius:10px;padding:.1em .7em}
+.node .slot{min-width:7em}
+.node .idx{position:absolute;left:-14px;top:-10px;background:var(--ink);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px}
+.loop.solved .ph{animation:ring .5s calc(var(--i)*.35s) 2}
+@keyframes ring{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:.2em 1em;border-radius:999px;border:3px solid var(--ink);background:var(--paper);font-weight:700;font-size:var(--t-md)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.chip.used{opacity:.4}
+.qpairs{display:grid;gap:8px;margin-top:var(--gap)}
+.qpair{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--t-md);background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:.3em .6em}
+.qpair .qs{color:var(--ok);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);flex:1}
+.ocard{border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);padding:calc(var(--gap)*.8);display:flex;flex-direction:column;gap:10px}
+.ocard .st{font-size:var(--t-lg);font-weight:700}
+.ocard .u{text-decoration-color:var(--qw);text-decoration-thickness:.14em}
+.obtn-list{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:.3em .9em;border-radius:14px;border:3px solid var(--ink);background:#fff;font-weight:700;font-size:var(--t-md)}
+.opt:hover{background:#fff6dc}
+.opt.right{background:var(--obj-bg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--qw-bg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+
+/* my life */
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.lifecard{position:relative;text-align:left;border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);padding:calc(var(--gap)*.9);display:flex;flex-direction:column;gap:8px;font-size:var(--t-md)}
+.lifecard .lq{font-size:var(--t-xl);font-weight:700;line-height:1.15}
+.lifecard .model{color:var(--ink2);min-height:1.4em}
+.lifecard.spot{outline:6px solid var(--gold);outline-offset:4px;animation:popin .4s}
+.pair-note{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:stretch;margin-top:var(--gap)}
+.pair-note>.pn{flex:1 1 300px;border-radius:var(--r);padding:.7em 1em;font-size:var(--t-md);border:3px solid var(--ink);background:#fffdf3}
+.pair-note>.spot-box{flex:0 1 auto;display:flex;align-items:center}
+.pair-note .big{font-size:var(--t-lg);font-weight:700}
+
+/* riddles */
+.riddles{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.rcard{perspective:1000px;border:0;background:transparent;padding:0;display:block;width:100%;text-align:center}
+.rcard .in{position:relative;display:block;width:100%;height:100%;min-height:clamp(120px,21vh,240px);transition:transform .6s;transform-style:preserve-3d}
+.rcard.flipped .in{transform:rotateY(180deg)}
+.rcard .f,.rcard .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px}
+.rcard .f{background:var(--paper);font-size:var(--t-lg);font-weight:700;line-height:1.2}
+.rcard .b{background:var(--velvet);color:#fff;transform:rotateY(180deg);font-size:var(--t-md)}
+.rcard .b b{font:400 var(--t-lg)/1.1 var(--display);color:var(--gold)}
+.rcard .tag{background:#fff}
+
+/* wrap-up */
+.wrapup{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:calc(var(--gap)*1.4);align-items:center}
+.cans{display:grid;gap:12px}
+.can{display:flex;align-items:center;gap:14px;text-align:left;border:3px solid var(--ink);border-radius:var(--r);background:var(--paper);padding:.6em .9em;font-size:var(--t-md)}
+.can .stars{display:flex;gap:4px;flex:none}
+.can .stars button{border:0;background:transparent;padding:4px;color:#e9c9d6;min-width:40px;min-height:44px}
+.can .stars button.on{color:#f2a900}
+.can .stars svg{width:30px;height:30px}
+.homework{display:flex;gap:14px;align-items:center;background:var(--gold);border:3px solid var(--ink);border-radius:var(--r);padding:.6em 1em;font-size:var(--t-md);font-weight:700}
+.bigq{font-size:var(--t-md);border-left:6px solid var(--velvet);padding:.2em 0 .2em 1em}
+.bigq b{display:block;font-size:var(--t-lg)}
+.bow{display:flex;align-items:flex-end;justify-content:center;position:relative}
+.bow svg{width:min(100%,460px);height:auto}
+
+/* ---------- game ---------- */
+.s-game{background:#1f1650;color:#fff3f8;padding-top:calc(var(--pad)*.6)}
+.s-game h2{color:var(--gold)}
+.s-game .src{background:rgba(255,255,255,.08);color:#ffe9f1;border-color:rgba(255,255,255,.25)}
+.game{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);align-items:center;flex:1}
+.setup .hero{position:relative}
+.setup .hero svg.board{border-radius:var(--r);border:3px solid #0d0826}
+.rules{font-size:var(--t-md);display:grid;gap:10px;margin:var(--gap) 0}
+.rules p{display:flex;gap:12px;align-items:flex-start}
+.rules .ic{color:var(--gold);margin-top:.15em}
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.opt-row .lab{font-weight:700;font-size:var(--t-sm);min-width:6.5em}
+.seg{display:inline-flex;border:3px solid var(--gold);border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;padding:0 1em;border:0;background:transparent;color:#fff3f8;font-weight:700;font-size:var(--t-sm)}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.teamset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.teamset label{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:14px;padding:6px 10px;border:2px solid transparent}
+.teamset label svg{width:34px;height:34px;flex:none}
+.teamset input{width:100%;min-height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;padding:0 10px;font-size:16px}
+.badge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#1b1033;flex:none}
+.badge svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.play{flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:var(--gap);min-height:0}
+.bwrap{display:flex;flex-direction:column;gap:10px;min-height:0}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 4px;background:rgba(255,255,255,.08);border:3px solid transparent;font-weight:700;font-size:var(--t-sm)}
+.tchip.now{border-color:var(--gold);background:rgba(255,194,61,.16)}
+.tchip .st{opacity:.8;font-weight:400}
+svg.board{width:100%;height:auto;aspect-ratio:1000/600;border-radius:var(--r);border:3px solid #0d0826;background:#120c33}
+.board text{font-family:var(--text);font-weight:700}
+.space{transition:fill .3s}
+.token{transition:transform .26s cubic-bezier(.3,1.4,.6,1)}
+.token.hop{animation:hop .26s}
+.racc{transition:transform .32s cubic-bezier(.3,1.3,.6,1)}
+.bstat{font-size:var(--t-sm);margin:0}
+.bstat b{color:var(--gold)}
+.panel{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-bottom:4px}
+.turn{display:flex;align-items:center;gap:10px;font-size:var(--t-lg);font-weight:700}
+.cardx{background:#fffafc;color:var(--ink);border-radius:var(--r);border:4px solid var(--gold);padding:calc(var(--gap)*.9);display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.cardx.flipin{animation:cardin .5s cubic-bezier(.3,1.3,.6,1)}
+@keyframes cardin{from{transform:perspective(900px) rotateY(80deg);opacity:0}}
+.ctype{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:var(--t-sm);color:var(--ink2)}
+.steps{background:var(--ink);color:var(--gold);border-radius:999px;padding:.1em .7em;white-space:nowrap}
+.cprompt{font-size:var(--t-lg);font-weight:700;line-height:1.25}
+.cprompt .ctx{display:block;font-size:var(--t-sm);font-weight:400;color:var(--ink2);margin:0 0 .3em}
+.cprompt .wrongq{color:var(--bad);text-decoration:line-through;text-decoration-thickness:.08em}
+.tbar{height:10px;border-radius:5px;background:#f1d7e2;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--qw);width:100%;transform-origin:left}
+.tiles,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.built{border:3px dashed var(--ink2);border-radius:14px;padding:6px}
+.tile{min-height:48px;padding:.1em .7em;border-radius:12px;border:3px solid var(--ink);background:#fff;font-weight:700;font-size:var(--t-md)}
+.tile.r-q{background:var(--qw-bg);border-color:var(--qw);color:var(--qw)}
+.tile.r-x{background:var(--aux-bg);border-color:var(--aux);color:#6b4600}
+.tile.r-s{background:var(--subj-bg);border-color:var(--subj);color:var(--subj)}
+.tile.r-o{background:var(--obj-bg);border-color:var(--obj);color:var(--obj)}
+.feedback{font-size:var(--t-md);line-height:1.35}
+.feedback .big{font:400 var(--t-lg)/1.1 var(--display);display:block;margin-bottom:.2em}
+.feedback.good .big{color:var(--ok)}.feedback.bad .big{color:var(--bad)}
+.steal{border:3px dashed var(--qw);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:var(--t-sm)}
+.gtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.gtools .btn{background:transparent;color:#fff3f8;border-color:rgba(255,255,255,.4);min-height:44px;font-size:var(--t-sm)}
+.drawbox{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:var(--gap);border-radius:var(--r);background:rgba(255,255,255,.06);border:3px dashed rgba(255,255,255,.25)}
+.drawbox p{font-size:var(--t-md)}
+.deckpile{position:relative;width:120px;height:80px}
+.deckpile i{position:absolute;inset:0;border-radius:12px;background:var(--gold);border:3px solid var(--ink)}
+.deckpile i:nth-child(1){transform:rotate(-8deg)}.deckpile i:nth-child(2){transform:rotate(4deg)}
+.deckpile i:nth-child(3){display:grid;place-items:center;background:#fffafc}
+.deckpile svg{width:60px;height:60px}
+.over{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:rgba(18,12,51,.82);border-radius:var(--r);text-align:center;padding:var(--gap)}
+.over .box{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:680px}
+.over h3{font:400 var(--t-title)/1.05 var(--display);color:var(--gold)}
+.over p{font-size:var(--t-lg)}
+.over svg.big{width:min(30vh,260px);height:auto;aspect-ratio:1}
+.sign{font:400 var(--t-lg)/1 var(--display);background:var(--gold);color:var(--ink);padding:.2em .7em;border-radius:10px;border:3px solid var(--ink);transform:rotate(-6deg)}
+canvas.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+@keyframes hop{50%{transform:translateY(-14px)}}
+
+
+/* ---------- additions ---------- */
+.say-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink2);vertical-align:middle;margin-left:.25em;padding:0}
+.say-btn:hover{color:var(--velvet);border-color:var(--velvet)}
+.say-btn .ic{width:22px;height:22px}
+.abnote{margin-top:var(--gap);display:flex;flex-wrap:wrap;align-items:center;gap:.35em .6em;font-size:var(--t-md);background:var(--paper);border:3px dashed #d9b3c6;border-radius:var(--r);padding:.5em .9em}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qgrid .tag{justify-self:start}
+.qq{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .5em;text-align:left;min-height:52px;padding:.3em .8em;border-radius:14px;border:3px solid var(--ink);background:var(--paper);font-weight:700;font-size:var(--t-md)}
+.qq::after{content:attr(data-a);color:var(--ok);display:none}
+.qq.open{border-color:var(--ok);background:var(--obj-bg)}
+.qq.open::after{display:inline}
+.lifecard .model{visibility:hidden}
+.lifecard.open .model{visibility:visible}
+.lifecard .tag{align-self:flex-start}
+.toast{position:fixed;left:50%;bottom:96px;z-index:40;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-weight:700;font-size:18px;padding:.6em 1.1em;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.notes .x{float:right;margin:-4px -8px 6px 12px;width:44px;height:44px;border-radius:50%;border:2px solid #3b2a06;background:transparent;color:#3b2a06;display:grid;place-items:center;padding:0}
+.notes :focus-visible{outline-color:#3b2a06}
+.timerpop p{font-size:16px;color:var(--ink2)}
+.timerpop .btn{min-height:44px}
+/* board */
+.paw{color:#d9d2ff;opacity:.3}
+.tic{color:#140c33;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.token{transition:transform .3s cubic-bezier(.3,1.4,.6,1)}
+.racc{transition:transform .42s cubic-bezier(.3,1.3,.6,1)}
+.notrans .token,.notrans .racc{transition:none}
+.token.now circle{stroke:#fff;stroke-width:4}
+.token.now .tk-in{animation:bob 1.4s ease-in-out infinite}
+.token.hop .tk-in,.racc.hop .tk-in{animation:hop .32s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+/* game panel */
+.s-game .head{margin-bottom:calc(var(--gap)*.6)}
+.s-game h2{font-size:var(--t-xl)}
+.s-game .muted{color:var(--ink2)}
+.setupx{display:flex;flex-direction:column;gap:4px}
+.setupx .turn{margin-bottom:8px}
+.setupx .rules{margin:8px 0 14px;font-size:var(--t-sm)}
+.turn .badge,.tchip .badge{width:clamp(30px,2.4vw,40px);height:clamp(30px,2.4vw,40px)}
+.steal .badge{width:28px;height:28px}
+.steal .btn{gap:8px}
+.model{font-size:var(--t-md);display:flex;flex-wrap:wrap;gap:.3em .6em;align-items:center;background:var(--obj-bg);border-radius:12px;padding:.4em .7em}
+.model .muted{font-weight:400}
+.btn.ok-b{background:var(--obj);border-color:var(--obj);color:#fff}
+.btn.no-b{background:#fff;border-color:var(--qw);color:var(--qw)}
+.tlab{font-weight:700;color:var(--qw);font-size:var(--t-sm)}
+.tlab:empty{display:none}
+.built .hint{color:var(--ink2);font-size:var(--t-sm);align-self:center;padding:0 .4em}
+.qmark{font-weight:700;font-size:var(--t-lg);align-self:center}
+.cprompt mark{background:#ffe17a;color:inherit;border-radius:.2em;padding:0 .15em;box-shadow:inset 0 -.12em 0 #e0a800}
+.cardx.event{border-color:#ff9f43}
+.cardx.event .cprompt{font:400 var(--t-xl)/1.1 var(--display);color:var(--velvet)}
+.drawbox .btn{margin-top:4px}
+.over .row{justify-content:center}
+.over .btn:not(.gold){background:transparent;color:#fff3f8;border-color:rgba(255,255,255,.5)}
+.over p{color:#ffe9f1}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .play{grid-template-columns:minmax(0,1fr)}
+  .panel{overflow:visible}
+}
+@media (max-width:900px){
+  .grid2,.grid2.even,.title-stage,.puzzle,.review,.wrapup,.setup,.mout{grid-template-columns:minmax(0,1fr)}
+  .lines3,.riddles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .title-art{min-height:200px;order:-1}
+  .title-art .coon{width:min(70%,320px)}
+  .act,.dots{display:none}
+  .tb .lbl{display:none}
+  .tools{margin-left:auto}
+}
+@media (max-width:640px){
+  .deck{margin:0}
+  .book{grid-template-columns:minmax(0,1fr)}
+  .book::before{display:none}
+  .cards4,.opts,.life,.lines3,.riddles,.teamset{grid-template-columns:minmax(0,1fr)}
+  .lineup{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qrow{grid-template-columns:minmax(0,1fr)}
+  .nav .lbl{display:none}
+  .brand span{display:none}
+  .ticket{display:flex;flex-wrap:wrap}
+  .flow{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+  .flow .tag{white-space:normal;text-align:center}
+  .flow .arrow span{width:36px}
+  .mline{grid-template-columns:minmax(0,1fr) auto auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+<defs>
+<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120c33"/><stop offset="1" stop-color="#3b2c84"/></linearGradient>
+<linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd0f5"/><stop offset="1" stop-color="#2a8fd0"/></linearGradient>
+<radialGradient id="g-lamp" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#fff6c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
+
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4.5 16.5 12 9 19.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4.2l2.6 1.8M9.5 2.8h5M19 6.2l1.4-1.4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9.5v5h4l5 4.2V5.3l-5 4.2z" fill="currentColor"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.4 8.4 0 0 1 0 12"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.5v5h4l5 4.2V5.3l-5 4.2z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 7"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c5 0 6.5 10 11.5 10H21M3 17h3.5c2 0 3.3-1.6 4.4-3.6M13.5 7.6C14.8 7.2 16.2 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 6 3.5 11l5 5"/><path d="M3.5 11h11a5.5 5.5 0 0 1 0 11H11"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5.5 14 12l-9 6.5zM18.5 5.5v13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4 3.5v4h4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.4l-5.9 3.3 1.2-6.6-4.8-4.6 6.6-.9z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 18.2h3"/></symbol>
+<symbol id="i-curtain" viewBox="0 0 24 24"><path d="M3 3h18M4 3c0 6 1 12 4 18M20 3c0 6-1 12-4 18M4 3c3 4 5 6 8 6s5-2 8-6"/></symbol>
+
+<symbol id="t-foot" viewBox="0 0 24 24"><path d="M9.2 21c-2.2 0-3.4-1.8-3.2-4.2.2-2.6 1.1-5.4 3.1-6 2.3-.7 3.6 1.4 3.4 4.2-.3 3.6-1.1 6-3.3 6z" fill="currentColor" stroke="none"/><circle cx="7.2" cy="7.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="10" cy="6.2" r="1.7" fill="currentColor" stroke="none"/><circle cx="13" cy="6.8" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="9.1" r="1.3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="t-flash" viewBox="0 0 24 24"><path d="M4 16.5 9.5 11l3.5 3.5L7.5 20z" fill="currentColor" stroke="none"/><path d="M10.5 10l3.5 3.5L20.5 7 17 3.5z"/><path d="M17.5 13.5l3 1M15 17l1.5 3M20 10.5l2-.5" /></symbol>
+<symbol id="t-mag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20.5 20.5" stroke-width="3.4"/></symbol>
+<symbol id="t-book" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4.5M12 12h4.5"/></symbol>
+
+<symbol id="choc" viewBox="0 0 60 44">
+  <rect x="6" y="10" width="48" height="30" rx="5" fill="#6e3f22"/>
+  <path d="M6 22h48M22 10v30M38 10v30" stroke="#55301a" stroke-width="2.5"/>
+  <path d="M4 6h52v12l-6.5-3.5-6.5 4-6.5-4-6.5 4-6.5-4-6.5 4L4 18z" fill="#d9dde8"/>
+  <path d="M8 9h44" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+</symbol>
+
+<symbol id="raccoon" viewBox="0 0 200 200">
+  <ellipse cx="100" cy="191" rx="64" ry="8" fill="#000" opacity=".2"/>
+  <path d="M130 170C170 172 194 142 186 104" fill="none" stroke="#868b9a" stroke-width="27" stroke-linecap="round"/>
+  <path d="M130 170C170 172 194 142 186 104" fill="none" stroke="#2b2c34" stroke-width="27" stroke-dasharray="11 13" stroke-dashoffset="4"/>
+  <ellipse cx="100" cy="148" rx="51" ry="44" fill="#868b9a"/>
+  <path d="M128 112a51 44 0 0 1-8 76c22-10 32-28 30-46-1-12-8-23-22-30z" fill="#6f7483"/>
+  <ellipse cx="97" cy="156" rx="30" ry="30" fill="#c9ccd6"/>
+  <ellipse cx="73" cy="187" rx="17" ry="8" fill="#2b2c34"/>
+  <ellipse cx="127" cy="187" rx="17" ry="8" fill="#2b2c34"/>
+  <circle cx="59" cy="45" r="18" fill="#868b9a"/><circle cx="59" cy="45" r="9.5" fill="#2b2c34"/>
+  <circle cx="141" cy="45" r="18" fill="#868b9a"/><circle cx="141" cy="45" r="9.5" fill="#2b2c34"/>
+  <ellipse cx="100" cy="84" rx="55" ry="45" fill="#868b9a"/>
+  <ellipse cx="80" cy="60" rx="25" ry="12" fill="#a6abb8"/>
+  <path d="M53 91c6 27 30 37 47 37s41-10 47-37c-16 8-33 5-47 12-14-7-31-4-47-12z" fill="#eef0f5"/>
+  <path d="M92 39c4 15 4 26 8 37 4-11 4-22 8-37-4-3-12-3-16 0z" fill="#eef0f5"/>
+  <path d="M45 85c12-23 38-19 55-5 17-14 43-18 55 5-10 16-35 16-55 7-20 9-45 9-55-7z" fill="#2b2c34"/>
+  <circle cx="78" cy="85" r="9.5" fill="#fff"/><circle cx="122" cy="85" r="9.5" fill="#fff"/>
+  <circle cx="80" cy="86" r="5.2" fill="#18181e"/><circle cx="120" cy="86" r="5.2" fill="#18181e"/>
+  <circle cx="82.2" cy="83.8" r="1.9" fill="#fff"/><circle cx="122.2" cy="83.8" r="1.9" fill="#fff"/>
+  <ellipse cx="100" cy="107" rx="8.5" ry="6" fill="#2b2c34"/>
+  <path d="M91 115q9 8 18 0" fill="none" stroke="#2b2c34" stroke-width="3.2" stroke-linecap="round"/>
+  <use href="#choc" x="70" y="120" width="60" height="44" transform="rotate(-7 100 142)"/>
+  <ellipse cx="74" cy="146" rx="11.5" ry="9.5" fill="#2b2c34"/>
+  <ellipse cx="126" cy="146" rx="11.5" ry="9.5" fill="#2b2c34"/>
+</symbol>
+
+<symbol id="kid" viewBox="0 0 120 150">
+  <path d="M7 150c2-38 25-52 53-52s51 14 53 52z" style="fill:var(--hood)"/>
+  <ellipse cx="60" cy="62" rx="43" ry="47" style="fill:var(--hood)"/>
+  <ellipse cx="60" cy="67" rx="34" ry="38" fill="#000" opacity=".22"/>
+  <ellipse cx="60" cy="69" rx="27" ry="31" fill="#f0c39d"/>
+  <path d="M35 57c4-21 46-21 50 0-10-8-20-4-25-11-5 7-15 3-25 11z" fill="#4a2a1a"/>
+  <rect x="36.5" y="61" width="21.5" height="13" rx="6" fill="#1d1d24"/>
+  <rect x="62" y="61" width="21.5" height="13" rx="6" fill="#1d1d24"/>
+  <path d="M57 65h6" stroke="#1d1d24" stroke-width="3"/>
+  <path d="M41 64.5h7M66.5 64.5h7" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+  <path d="M51 87q9 6 18-1" fill="none" stroke="#7a3b2a" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M47 104v20M73 104v20" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M38 116q22 12 44 0" fill="none" stroke="#000" opacity=".15" stroke-width="3"/>
+</symbol>
+
+<symbol id="room" viewBox="0 0 800 500">
+  <rect width="800" height="372" fill="#efe1fb"/>
+  <rect x="470" width="330" height="372" fill="#e2ebfb"/>
+  <rect y="364" width="800" height="136" fill="#f3d3ad"/>
+  <path d="M0 404H800M0 446H800M0 484H800" stroke="#e6be90" stroke-width="3"/>
+  <rect y="358" width="800" height="10" fill="#d4ab7e"/>
+  <ellipse cx="336" cy="446" rx="218" ry="38" fill="#ffc9d7"/>
+  <ellipse cx="336" cy="446" rx="192" ry="27" fill="none" stroke="#ff9fbb" stroke-width="4" stroke-dasharray="10 9"/>
+  <!-- bookshelf -->
+  <rect x="26" y="26" width="304" height="218" rx="8" fill="#a8714a"/>
+  <rect x="38" y="38" width="280" height="196" fill="#7a4d31"/>
+  <rect x="38" y="104" width="280" height="10" fill="#a8714a"/>
+  <rect x="38" y="170" width="280" height="10" fill="#a8714a"/>
+  <rect x="96" y="55" width="13" height="49" rx="2" fill="#4b8fe0"/>
+  <rect x="98" y="63" width="9" height="3" fill="#fff" opacity=".45"/>
+  <rect x="113" y="47" width="16" height="57" rx="2" fill="#9b6fd6"/>
+  <rect x="130" y="53" width="18" height="51" rx="2" fill="#9b6fd6"/>
+  <rect x="149" y="44" width="10" height="60" rx="2" fill="#9b6fd6"/>
+  <rect x="151" y="52" width="6" height="3" fill="#fff" opacity=".45"/>
+  <rect x="160" y="62" width="15" height="42" rx="2" fill="#ef8ac0"/>
+  <rect x="176" y="56" width="17" height="48" rx="2" fill="#4b8fe0"/>
+  <rect x="194" y="64" width="14" height="40" rx="2" fill="#9b6fd6"/>
+  <rect x="209" y="58" width="18" height="46" rx="2" fill="#3cb4b0"/>
+  <rect x="211" y="66" width="14" height="3" fill="#fff" opacity=".45"/>
+  <rect x="228" y="55" width="13" height="49" rx="2" fill="#9b6fd6"/>
+  <rect x="230" y="63" width="9" height="3" fill="#fff" opacity=".45"/>
+  <rect x="255" y="48" width="14" height="56" rx="2" fill="#f4f1e6"/>
+  <rect x="270" y="62" width="13" height="42" rx="2" fill="#3cb4b0"/>
+  <rect x="284" y="53" width="12" height="51" rx="2" fill="#3cb4b0"/>
+  <rect x="286" y="61" width="8" height="3" fill="#fff" opacity=".45"/>
+  <rect x="297" y="61" width="15" height="43" rx="2" fill="#e85d5d"/>
+  <rect x="299" y="69" width="11" height="3" fill="#fff" opacity=".45"/>
+  <rect x="44" y="133" width="13" height="37" rx="2" fill="#ef8ac0"/>
+  <rect x="46" y="141" width="9" height="3" fill="#fff" opacity=".45"/>
+  <rect x="70" y="127" width="11" height="43" rx="2" fill="#ef8ac0" transform="rotate(14 70 170)"/>
+  <rect x="89" y="126" width="14" height="44" rx="2" fill="#f2b632"/>
+  <rect x="91" y="134" width="10" height="3" fill="#fff" opacity=".45"/>
+  <rect x="104" y="134" width="19" height="36" rx="2" fill="#9b6fd6"/>
+  <rect x="124" y="124" width="14" height="46" rx="2" fill="#f2b632"/>
+  <rect x="126" y="132" width="10" height="3" fill="#fff" opacity=".45"/>
+  <rect x="144" y="125" width="15" height="45" rx="2" fill="#9b6fd6"/>
+  <rect x="146" y="133" width="11" height="3" fill="#fff" opacity=".45"/>
+  <rect x="164" y="133" width="13" height="37" rx="2" fill="#e85d5d" transform="rotate(14 164 170)"/>
+  <rect x="185" y="132" width="12" height="38" rx="2" fill="#e85d5d"/>
+  <rect x="198" y="133" width="10" height="37" rx="2" fill="#f4f1e6"/>
+  <rect x="209" y="121" width="13" height="49" rx="2" fill="#5fbf7a"/>
+  <rect x="211" y="129" width="9" height="3" fill="#fff" opacity=".45"/>
+  <rect x="232" y="129" width="17" height="41" rx="2" fill="#3cb4b0"/>
+  <rect x="234" y="137" width="13" height="3" fill="#fff" opacity=".45"/>
+  <rect x="257" y="129" width="14" height="41" rx="2" fill="#f4f1e6"/>
+  <rect x="259" y="137" width="10" height="3" fill="#fff" opacity=".45"/>
+  <rect x="272" y="126" width="12" height="44" rx="2" fill="#e85d5d"/>
+  <rect x="274" y="134" width="8" height="3" fill="#fff" opacity=".45"/>
+  <rect x="44" y="187" width="10" height="47" rx="2" fill="#3cb4b0"/>
+  <rect x="46" y="195" width="6" height="3" fill="#fff" opacity=".45"/>
+  <rect x="55" y="192" width="12" height="42" rx="2" fill="#9b6fd6"/>
+  <rect x="68" y="186" width="16" height="48" rx="2" fill="#5fbf7a"/>
+  <rect x="85" y="187" width="16" height="47" rx="2" fill="#4b8fe0"/>
+  <rect x="87" y="195" width="12" height="3" fill="#fff" opacity=".45"/>
+  <rect x="102" y="201" width="13" height="33" rx="2" fill="#3cb4b0"/>
+  <rect x="104" y="209" width="9" height="3" fill="#fff" opacity=".45"/>
+  <rect x="116" y="197" width="10" height="37" rx="2" fill="#f08a4b"/>
+  <rect x="127" y="202" width="13" height="32" rx="2" fill="#5fbf7a"/>
+  <rect x="129" y="210" width="9" height="3" fill="#fff" opacity=".45"/>
+  <rect x="141" y="190" width="11" height="44" rx="2" fill="#3cb4b0"/>
+  <rect x="153" y="197" width="13" height="37" rx="2" fill="#ef8ac0"/>
+  <rect x="171" y="188" width="18" height="46" rx="2" fill="#e85d5d" transform="rotate(14 171 234)"/>
+  <rect x="197" y="199" width="19" height="35" rx="2" fill="#f08a4b"/>
+  <rect x="199" y="207" width="15" height="3" fill="#fff" opacity=".45"/>
+  <rect x="217" y="191" width="10" height="43" rx="2" fill="#4b8fe0"/>
+  <rect x="236" y="200" width="11" height="34" rx="2" fill="#f4f1e6"/>
+  <rect x="238" y="208" width="7" height="3" fill="#fff" opacity=".45"/>
+  <rect x="248" y="195" width="16" height="39" rx="2" fill="#f08a4b"/>
+  <rect x="250" y="203" width="12" height="3" fill="#fff" opacity=".45"/>
+  <rect x="277" y="186" width="15" height="48" rx="2" fill="#3cb4b0"/>
+  <rect x="293" y="193" width="13" height="41" rx="2" fill="#f08a4b"/>
+  <g>
+    <path d="M50 58h34v8c0 13-8 21-17 21s-17-8-17-21z" fill="#f2b632"/>
+    <path d="M50 62c-9 0-10 13 2 15M84 62c9 0 10 13-2 15" fill="none" stroke="#f2b632" stroke-width="4"/>
+    <rect x="62" y="86" width="10" height="9" fill="#d99a1e"/>
+    <rect x="54" y="94" width="26" height="9" rx="2" fill="#c8861a"/>
+    <path d="M57 62c0 9 3 15 8 18" stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- dartboard -->
+  <circle cx="652" cy="86" r="36" fill="#2a2833"/>
+  <circle cx="652" cy="86" r="31" fill="#f3efe3"/>
+  <circle cx="652" cy="86" r="24" fill="#d84848"/>
+  <circle cx="652" cy="86" r="17" fill="#f3efe3"/>
+  <circle cx="652" cy="86" r="10" fill="#2f8a58"/>
+  <circle cx="652" cy="86" r="4" fill="#d84848"/>
+  <path d="M656 82l22-20" stroke="#38363f" stroke-width="3"/><path d="M676 64l8-10 4 8z" fill="#f2b632"/>
+  <!-- lamp -->
+  <ellipse cx="470" cy="150" rx="90" ry="110" fill="url(#g-lamp)"/>
+  <rect x="466" y="122" width="7" height="280" fill="#b4483f"/>
+  <ellipse cx="469.5" cy="403" rx="27" ry="7" fill="#8c2f28"/>
+  <path d="M434 66h72l14 60H420z" fill="#fff0a8"/>
+  <path d="M446 66l-6 60M461 66l-3 60M476 66l2 60M491 66l7 60" stroke="#8fd6c8" stroke-width="7"/>
+  <!-- TV table + TV -->
+  <rect x="36" y="300" width="210" height="14" rx="3" fill="#f4c430"/>
+  <rect x="44" y="314" width="11" height="86" fill="#e3b21f"/>
+  <rect x="227" y="314" width="11" height="86" fill="#e3b21f"/>
+  <rect x="44" y="370" width="194" height="9" fill="#e3b21f"/>
+  <circle cx="49.5" cy="408" r="9" fill="#4b6bd6"/><circle cx="232.5" cy="408" r="9" fill="#4b6bd6"/>
+  <rect x="118" y="290" width="46" height="10" rx="3" fill="#2a3047"/>
+  <rect x="134" y="268" width="14" height="24" fill="#2a3047"/>
+  <rect x="50" y="186" width="182" height="88" rx="10" fill="#222a42"/>
+  <rect x="58" y="194" width="166" height="72" rx="5" fill="url(#g-screen)"/>
+  <path d="M60 196h164v12c-20 4-38 18-48 34-9-16-26-30-46-34-24-2-50 4-70 18z" fill="#b8204a" opacity=".9"/>
+  <path d="M60 196h164" stroke="#8a1335" stroke-width="6"/>
+  <circle cx="141" cy="248" r="9" fill="#ffe17a"/>
+  <path d="M132 266l9-12 9 12z" fill="#ffe17a"/>
+  <!-- shoes under table -->
+  <path d="M86 412c0-11 9-16 19-15 6 1 9 5 17 6 7 1 12 3 12 9z" fill="#23232b"/>
+  <path d="M84 410h52v6H84z" fill="#f4f4f4"/>
+  <path d="M98 402l6 2M104 400l6 2" stroke="#f4f4f4" stroke-width="2"/>
+  <path d="M146 412c0-11 9-16 19-15 6 1 9 5 17 6 7 1 12 3 12 9z" fill="#23232b"/>
+  <path d="M144 410h52v6h-52z" fill="#f4f4f4"/>
+  <path d="M158 402l6 2M164 400l6 2" stroke="#f4f4f4" stroke-width="2"/>
+  <!-- sofa -->
+  <rect x="214" y="248" width="234" height="92" rx="24" fill="#e57fb3"/>
+  <rect x="226" y="318" width="108" height="36" rx="12" fill="#f3a3cb"/>
+  <rect x="330" y="318" width="106" height="36" rx="12" fill="#f3a3cb"/>
+  <rect x="210" y="350" width="244" height="42" rx="10" fill="#cf6399"/>
+  <rect x="198" y="284" width="42" height="108" rx="18" fill="#ea8dbd"/>
+  <rect x="424" y="284" width="42" height="108" rx="18" fill="#ea8dbd"/>
+  <rect x="222" y="392" width="10" height="12" fill="#7a3d55"/><rect x="432" y="392" width="10" height="12" fill="#7a3d55"/>
+  <rect x="428" y="278" width="30" height="10" rx="4" fill="#33344a"/><circle cx="436" cy="283" r="2" fill="#e85d5d"/>
+  <!-- teddy -->
+  <ellipse cx="264" cy="318" rx="24" ry="22" fill="#d99b5e"/>
+  <circle cx="249" cy="269" r="7" fill="#d99b5e"/><circle cx="279" cy="269" r="7" fill="#d99b5e"/>
+  <circle cx="264" cy="285" r="19" fill="#d99b5e"/>
+  <ellipse cx="264" cy="291" rx="8" ry="6" fill="#f2d1a6"/>
+  <circle cx="257" cy="281" r="2.4" fill="#2b2027"/><circle cx="271" cy="281" r="2.4" fill="#2b2027"/>
+  <ellipse cx="264" cy="289" rx="2.8" ry="2" fill="#2b2027"/>
+  <ellipse cx="247" cy="336" rx="9" ry="7" fill="#c98a4e"/><ellipse cx="281" cy="336" rx="9" ry="7" fill="#c98a4e"/>
+  <!-- Max -->
+  <rect x="352" y="350" width="15" height="54" rx="6" fill="#f0c39d"/>
+  <rect x="380" y="350" width="15" height="54" rx="6" fill="#f0c39d"/>
+  <rect x="349" y="392" width="20" height="18" rx="4" fill="#ffd84d"/>
+  <rect x="378" y="392" width="20" height="18" rx="4" fill="#ffd84d"/>
+  <ellipse cx="357" cy="412" rx="13" ry="6" fill="#ffd84d"/><ellipse cx="390" cy="412" rx="13" ry="6" fill="#ffd84d"/>
+  <rect x="341" y="326" width="64" height="32" rx="10" fill="#d9a441"/>
+  <rect x="340" y="264" width="66" height="70" rx="22" fill="#2bb3a3"/>
+  <path d="M347 276c-12 10-12 34-4 46" stroke="#2bb3a3" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M399 276c14 6 18 20 8 30-6 6-14 2-18-8" stroke="#2bb3a3" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <circle cx="388" cy="296" r="8" fill="#f0c39d"/>
+  <circle cx="388" cy="289" r="5" fill="#fff8e6"/>
+  <circle cx="373" cy="232" r="29" fill="#f0c39d"/>
+  <circle cx="344" cy="236" r="7" fill="#f0c39d"/><circle cx="402" cy="236" r="7" fill="#f0c39d"/>
+  <path d="M344 228c-2-24 18-34 34-30 14 2 28 12 24 30-8-8-14-12-22-12-10 0-14 6-36 12z" fill="#6b3b1e"/>
+  <path d="M352 206l6-12 6 10 8-12 6 12 8-8 2 12z" fill="#6b3b1e"/>
+  <circle cx="363" cy="236" r="3.3" fill="#2b2027"/><circle cx="383" cy="236" r="3.3" fill="#2b2027"/>
+  <path d="M363 248q10 8 20 0" fill="none" stroke="#9c4a3a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="356" cy="246" r="4" fill="#f29c8f" opacity=".6"/><circle cx="391" cy="246" r="4" fill="#f29c8f" opacity=".6"/>
+  <path d="M330 316h76l-8 26c-2 6-6 9-12 9h-36c-6 0-10-3-12-9z" fill="#ffd84d"/>
+  <path d="M338 322l6 22M356 322l3 26M374 322l-1 26M392 322l-5 22" stroke="#e5484d" stroke-width="5"/>
+  <g fill="#fff8e6" stroke="#ecd9b0" stroke-width="1.5">
+    <circle cx="340" cy="313" r="8"/><circle cx="354" cy="308" r="9"/><circle cx="369" cy="306" r="9"/><circle cx="384" cy="309" r="9"/><circle cx="398" cy="314" r="7"/><circle cx="362" cy="300" r="7"/><circle cx="378" cy="299" r="7"/>
+  </g>
+  <path d="M346 278c-10 12-8 30 0 40" stroke="#26a091" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
+  <circle cx="341" cy="320" r="8" fill="#f0c39d"/>
+  <!-- soda can -->
+  <rect x="474" y="394" width="16" height="28" rx="3" fill="#d63a3a"/>
+  <rect x="474" y="404" width="16" height="6" fill="#fff"/>
+  <!-- Maisie -->
+  <rect x="582" y="330" width="13" height="96" rx="6" fill="#f0c39d"/>
+  <rect x="606" y="330" width="13" height="96" rx="6" fill="#f0c39d"/>
+  <rect x="581" y="404" width="15" height="22" rx="3" fill="#fff"/><rect x="605" y="404" width="15" height="22" rx="3" fill="#fff"/>
+  <path d="M581 410h15M605 410h15" stroke="#f27fac" stroke-width="3"/>
+  <path d="M572 440c0-10 8-14 16-14s14 4 14 10v6zM599 440c0-10 8-14 16-14s14 4 14 10v6z" fill="#fafafa" stroke="#c9ccd6" stroke-width="2"/>
+  <path d="M570 438h34M597 438h34" stroke="#f27fac" stroke-width="4"/>
+  <path d="M578 292h46l12 46h-70z" fill="#fbfbff" stroke="#d6d8e4" stroke-width="2"/>
+  <path d="M590 294l-6 44M601 294v44M612 294l6 44" stroke="#d6d8e4" stroke-width="2"/>
+  <rect x="576" y="222" width="50" height="78" rx="16" fill="#f27fac"/>
+  <path d="M580 236c-16 10-20 30-6 54" stroke="#f27fac" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="578" cy="290" r="7" fill="#f0c39d"/>
+  <path d="M622 236c12-8 18-20 20-34" stroke="#f27fac" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- racket -->
+  <path d="M642 204l14-58" stroke="#33354a" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="664" cy="114" rx="25" ry="33" fill="#eaf3ff" stroke="#3b7ddd" stroke-width="7" transform="rotate(14 664 114)"/>
+  <g stroke="#9db8e0" stroke-width="1.6" transform="rotate(14 664 114)"><path d="M644 102h40M642 114h44M644 126h40M654 84v60M664 82v64M674 84v60"/></g>
+  <circle cx="642" cy="204" r="8" fill="#f0c39d"/>
+  <path d="M574 204c-12 6-14 28-2 36 8-10 6-26 2-36z" fill="#f2c94c"/>
+  <circle cx="601" cy="196" r="25" fill="#f0c39d"/>
+  <path d="M575 192c0-20 12-28 26-28s26 8 26 26c-14-10-36-12-52 2z" fill="#f2c94c"/>
+  <path d="M574 182c2-18 14-26 28-26 15 0 26 10 26 24z" fill="#7fc8ef"/>
+  <path d="M576 182h60c4 0 4 6 0 7h-60z" fill="#5bb2e0"/>
+  <circle cx="592" cy="199" r="3.2" fill="#2b2027"/><circle cx="610" cy="199" r="3.2" fill="#2b2027"/>
+  <path d="M586 191q4.5-3.5 9 0M607 191q4.5-3.5 9 0" fill="none" stroke="#a8772a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M594 208q7 6 14 0" fill="none" stroke="#9c4a3a" stroke-width="3" stroke-linecap="round"/>
+  <!-- chair + cat -->
+  <rect x="692" y="238" width="74" height="72" rx="12" fill="#f4c430"/>
+  <rect x="702" y="250" width="54" height="10" rx="4" fill="#e0ad1c"/>
+  <rect x="680" y="326" width="94" height="18" rx="6" fill="#f4c430"/>
+  <rect x="686" y="344" width="10" height="90" fill="#e0ad1c"/><rect x="758" y="344" width="10" height="90" fill="#e0ad1c"/>
+  <rect x="760" y="300" width="10" height="30" fill="#e0ad1c"/>
+  <rect x="686" y="392" width="82" height="8" fill="#e0ad1c"/>
+  <path d="M752 322c20 2 26-14 12-18" fill="none" stroke="#8f8ca7" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="730" cy="310" rx="38" ry="19" fill="#9a97b2"/>
+  <ellipse cx="722" cy="317" rx="22" ry="9" fill="#b3b0c8"/>
+  <path d="M692 300l2-16 10 10zM710 294l8-14 4 16z" fill="#9a97b2"/>
+  <circle cx="705" cy="306" r="15" fill="#9a97b2"/>
+  <path d="M697 306q4 3 8 0M707 306q4 3 8 0" fill="none" stroke="#3a3850" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="706" cy="312" rx="2.2" ry="1.6" fill="#e58aa5"/>
+  <text x="726" y="282" font-family="Andika, sans-serif" font-weight="700" font-size="18" fill="#6c6a85">z</text>
+  <text x="740" y="266" font-family="Andika, sans-serif" font-weight="700" font-size="14" fill="#6c6a85">z</text>
+  <!-- ball + racket on floor -->
+  <circle cx="660" cy="452" r="10" fill="#d4ec4f"/>
+  <path d="M652 446c6 4 10 10 9 16M668 446c-6 4-9 10-8 16" stroke="#fff" stroke-width="2" fill="none"/>
+  <ellipse cx="722" cy="466" rx="28" ry="15" fill="none" stroke="#e0463c" stroke-width="6" transform="rotate(-8 722 466)"/>
+  <path d="M748 462l40 4" stroke="#33354a" stroke-width="7" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="cover" viewBox="0 0 240 320">
+  <rect width="240" height="320" fill="#d8ebff"/>
+  <path d="M0 176V128h22V96h18v32h14V72h24v56h12v-22h20v22h16V64h22v64h14V94h18v34h16v-24h20v24h24v48z" fill="#a9c0e3"/>
+  <path d="M0 236q120-34 240-8v92H0z" fill="#9fd27a"/>
+  <path d="M0 262q120-26 240 0v58H0z" fill="#8cc46a"/>
+  <path d="M44 250c4-40 0-82-14-120M42 180c20-18 44-30 70-36M36 150c-14-10-26-24-34-40" stroke="#6b4a3a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g fill="#ffc2d6"><circle cx="18" cy="104" r="30"/><circle cx="58" cy="90" r="32"/><circle cx="98" cy="116" r="26"/><circle cx="34" cy="146" r="24"/><circle cx="86" cy="82" r="22"/></g>
+  <g fill="#ff9fc0"><circle cx="40" cy="112" r="16"/><circle cx="74" cy="100" r="14"/><circle cx="12" cy="76" r="14"/><circle cx="104" cy="128" r="10"/></g>
+  <g fill="#fff0f5"><circle cx="58" cy="78" r="6"/><circle cx="26" cy="128" r="5"/><circle cx="92" cy="104" r="5"/><circle cx="118" cy="140" r="3"/><circle cx="140" cy="214" r="3"/><circle cx="170" cy="236" r="3"/></g>
+  <path d="M106 258c0-26 8-46 24-46s22 20 22 46z" fill="#e9d6bd"/>
+  <path d="M100 262h66c6 0 8 10 0 10h-66z" fill="#3a4a7a"/>
+  <path d="M116 214c-4-22 4-34 16-34 14 0 20 12 16 34-2 12-6 22-8 28h-16c-4-6-6-16-8-28z" fill="#2a1f22"/>
+  <ellipse cx="132" cy="204" rx="11" ry="13" fill="#f0d2b4"/>
+  <rect x="104" y="124" width="126" height="74" rx="12" fill="#262a66"/>
+  <text x="117" y="152" font-family="Andika, sans-serif" font-weight="700" font-size="18" fill="#fff">Springtime</text>
+  <text x="117" y="173" font-family="Andika, sans-serif" font-weight="700" font-size="18" fill="#fff">in Japan</text>
+  <text x="117" y="190" font-family="Andika, sans-serif" font-size="12" fill="#d5d8ff">P. S. Mason</text>
+</symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="3" width="32" height="5" rx="2" fill="#ffc23d"/><path d="M4 8h13c-1 8-5 15-11 22H4z" fill="#d23c6b"/><path d="M32 8H19c1 8 5 15 11 22h2z" fill="#d23c6b"/><path d="M4 30h28v3H4z" fill="#ffc23d"/></svg>
+    <span>Unit 4B</span>
+  </div>
+  <span class="act" id="act">Act 1: The crime</span>
+  <nav class="dots" id="dots" aria-label="Slides"></nav>
+  <div class="tools">
+    <button class="tb" id="b-prog" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span class="lbl">Program</span></button>
+    <button class="tb" id="b-timer" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span class="lbl" id="clock">Timer</span></button>
+    <button class="tb" id="b-sound" aria-pressed="true" aria-label="Sound on"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button>
+    <button class="tb" id="b-notes" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><span class="lbl">Notes</span></button>
+    <button class="tb" id="b-full" aria-label="Full screen"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg></button>
+  </div>
+</header>
+<main class="deck" id="deck" tabindex="-1" aria-label="Lesson slides">
+<section class="slide s-title" id="curtain" data-act="The crime" data-title="Who stole the chocolates?">
+  <div class="drapes" aria-hidden="true"><div class="drape l"></div><div class="drape r"></div></div>
+  <div class="wrap">
+    <div class="title-stage">
+      <div>
+        <h1>Who stole the chocolates?</h1>
+        <p class="lede">Subject and object questions</p>
+        <p class="goal">Today's mission: ask the right question to find out who did something, and what they did.</p>
+        <div class="ticket">
+          <div><span>Unit</span><b>4B</b></div>
+          <div><span>Student's Book</span><b>p. 89</b></div>
+          <div><span>Activity Book</span><b>pp. 74–75</b></div>
+        </div>
+        <div class="title-cta"><button class="btn gold big" data-go="next">Open the case <svg class="ic"><use href="#i-right"/></svg></button></div>
+      </div>
+      <div class="title-art">
+        <div class="beam"></div><div class="floor"></div>
+        <svg class="coon" viewBox="0 0 200 200" role="img" aria-label="A raccoon holding a stolen chocolate"><use href="#raccoon"/></svg>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>Warm-up</b>Ask what students remember about the play <i>The Masked Bandit</i> (SB pp. 84–87). Who are the detectives? What went missing from the candy store? Lesson aim: understand and practice subject and object questions. You need Audio 4.15 and blue and green pencils.</aside>
+</section>
+
+<section class="slide" id="suspects" data-act="The crime" data-title="The suspects">
+  <div class="wrap">
+    <div class="head"><h2>The suspects</h2><span class="src">The Masked Bandit, SB pp. 84–87</span></div>
+    <p class="task">Chocolates went missing from Mrs. Gardener's candy store. Tap each suspect to check the clues.</p>
+    <div class="lineup">
+      <button class="suspect" data-who="tom" style="--hood:#f08a4b"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#kid"/></svg><span class="stamp some">Only 3!</span><span class="plate">Tom</span></button>
+      <button class="suspect" data-who="tim" style="--hood:#4bb5f0"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#kid"/></svg><span class="stamp alibi">Alibi</span><span class="plate">Tim</span></button>
+      <button class="suspect" data-who="tristan" style="--hood:#8fd36a"><svg viewBox="0 0 120 150" aria-hidden="true"><use href="#kid"/></svg><span class="stamp alibi">Alibi</span><span class="plate">Tristan</span></button>
+      <button class="suspect coon" data-who="raccoon"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#raccoon"/></svg><span class="stamp guilty">Guilty!</span><span class="plate">The masked bandit</span></button>
+    </div>
+    <p class="bubble" id="sus-say" aria-live="polite">Who took the chocolates? Tap a suspect.</p>
+    <div class="qa reveal" id="sus-qa">
+      <span><span class="hl-q">Who</span> stole the chocolates? <span class="s">The raccoon</span> did.</span>
+      <span><span class="hl-q">What</span> <span class="hl-x">did</span> the raccoon steal? <span class="o">The chocolates.</span></span>
+    </div>
+  </div>
+  <aside class="tn"><b>Story recap</b>Tap the triplets first. Ask: What was Tom doing? (Playing the drums.) Who washed Dad's car? (Tristan.) What was Tim doing? (Weeding the garden.) Elicit <i>alibi</i>, <i>guilty</i>, <i>clue</i> and <i>bandit</i>. Reveal the raccoon last: the two questions that appear are today's grammar.</aside>
+</section>
+
+<section class="slide" id="underline" data-act="The grammar" data-title="Who did what?">
+  <div class="wrap">
+    <div class="head"><h2>Who did what?</h2><span class="src">SB p. 89, Activity 1</span></div>
+    <p class="task">Underline the subject in blue and the object in green.</p>
+    <div class="pens" role="group" aria-label="Choose a pen">
+      <button class="pen blue" aria-pressed="true" data-pen="s"><i></i>Subject</button>
+      <button class="pen green" aria-pressed="false" data-pen="o"><i></i>Object</button>
+    </div>
+    <p class="sentence" id="ul-sent">
+      <button class="wd" data-want="s">The</button><button class="wd" data-want="s">raccoon</button><button class="wd" data-want="">stole</button><button class="wd" data-want="o">the</button><button class="wd" data-want="o">chocolates</button><span>.</span>
+    </p>
+    <div class="row">
+      <button class="btn gold" id="ul-check"><svg class="ic"><use href="#i-check"/></svg>Check</button>
+      <button class="btn" id="ul-show"><svg class="ic"><use href="#i-eye"/></svg>Show answer</button>
+      <button class="btn" id="ul-clear"><svg class="ic"><use href="#i-reset"/></svg>Clear</button>
+      <span class="say" id="ul-msg" aria-live="polite"></span>
+    </div>
+    <div class="flow reveal" id="ul-flow">
+      <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#raccoon"/></svg><span class="tag s">subject: the doer</span></div>
+      <div class="arrow"><b>stole</b><span></span></div>
+      <div class="who"><svg viewBox="0 0 60 44" aria-hidden="true"><use href="#choc"/></svg><span class="tag o">object: what the action happens to</span></div>
+    </div>
+  </div>
+  <aside class="tn"><b>SB Activity 1</b>Students copy the sentence and underline with blue and green pencils. Invite a student to mark the words on the board. Explain: the subject is the doer of the action; the object is what the action affects.</aside>
+</section>
+
+<section class="slide" id="which-question" data-act="The grammar" data-title="Which question is which?">
+  <div class="wrap">
+    <div class="head"><h2>Which question is which?</h2><span class="src">SB p. 89, Activity 2</span></div>
+    <p class="task">Which question asks about the subject of the sentence in Activity 1? Which asks about the object?</p>
+    <div class="qrow" data-ans="s">
+      <p class="qtext"><span class="letter">a</span>Who stole the chocolates?</p>
+      <div class="picks"><button class="btn sbtn" data-pick="s">Subject</button><button class="btn obtn" data-pick="o">Object</button></div>
+      <p class="ans reveal">The answer is <b class="s">the raccoon</b>, the subject: <b>The raccoon did.</b></p>
+    </div>
+    <div class="qrow" data-ans="o">
+      <p class="qtext"><span class="letter">b</span>What did the raccoon steal?</p>
+      <div class="picks"><button class="btn sbtn" data-pick="s">Subject</button><button class="btn obtn" data-pick="o">Object</button></div>
+      <p class="ans reveal">The answer is <b class="o">the chocolates</b>, the object: <b>The chocolates.</b></p>
+    </div>
+    <div class="did-q">
+      <span>Which question uses <span class="hl-x">did</span>?</span>
+      <button class="btn" data-reveal="#did-a"><svg class="ic"><use href="#i-eye"/></svg>Show</button>
+      <span class="reveal" id="did-a">Only b: What <span class="hl-x">did</span> the raccoon steal?</span>
+    </div>
+  </div>
+  <aside class="tn"><b>SB Activity 2</b>Point out that the answer to a subject question is the subject, and the answer to an object question is the object. Ask: Which question uses <i>did</i>? (The object question.)</aside>
+</section>
+
+<section class="slide" id="notebook" data-act="The grammar" data-title="Detective's notebook">
+  <div class="wrap">
+    <div class="head"><h2>Detective's notebook</h2><span class="src">SB p. 89, Grammar</span></div>
+    <div class="book">
+      <div class="pg subj">
+        <h3>Subject questions</h3>
+        <p class="use">We use them to find out <b>who or what does something</b>.</p>
+        <p class="ex"><span class="hl-q">Who</span> solved the crime? <button class="say-btn" data-say="Who solved the crime?" aria-label="Hear it"><svg class="ic"><use href="#i-sound"/></svg></button><small>Henry solved the crime.</small></p>
+        <p class="ex"><span class="hl-q">What</span> made that sound? <button class="say-btn" data-say="What made that sound?" aria-label="Hear it"><svg class="ic"><use href="#i-sound"/></svg></button><small>The raccoon made that sound.</small></p>
+        <div class="formula"><span class="blk q">Who / What</span><span class="plus">+</span><span class="blk v">verb</span><span class="plus">+</span><span class="blk p">the rest?</span></div>
+        <p class="nb-note">No <i>did</i>. The verb stays the same as in the sentence.</p>
+      </div>
+      <div class="pg obj">
+        <h3>Object questions</h3>
+        <p class="use">We use them to find out about <b>what someone or something does</b>.</p>
+        <p class="ex"><span class="hl-q">What</span> <span class="hl-x">did</span> Henry solve? <button class="say-btn" data-say="What did Henry solve?" aria-label="Hear it"><svg class="ic"><use href="#i-sound"/></svg></button><small>He solved the crime.</small></p>
+        <p class="ex"><span class="hl-q">Who</span> <span class="hl-x">did</span> Henry talk to? <button class="say-btn" data-say="Who did Henry talk to?" aria-label="Hear it"><svg class="ic"><use href="#i-sound"/></svg></button><small>He talked to Mrs. Gardener.</small></p>
+        <div class="formula"><span class="blk q">Who / What</span><span class="plus">+</span><span class="blk x">did</span><span class="plus">+</span><span class="blk s">subject</span><span class="plus">+</span><span class="blk v">base verb?</span></div>
+        <p class="nb-note">After <i>did</i>, use the base verb: solve, not solved.</p>
+      </div>
+    </div>
+    <p class="abnote"><span class="src">AB p. 74</span> Matt always finished Michael's sentences. <span class="hl-q">Who</span> always finished Michael's sentences? <b class="s">Matt did.</b> <span class="hl-q">What</span> <span class="hl-x">did</span> Matt finish? <b class="o">Michael's sentences.</b></p>
+  </div>
+  <aside class="tn"><b>Grammar box</b>Read the examples together. Subject questions have no helper verb: the verb comes right after Who or What. Object questions: question word + did + subject + base verb. Short answers to subject questions often end in <i>did</i>: Matt did.</aside>
+</section>
+
+<section class="slide" id="machine" data-act="The grammar" data-title="The question machine">
+  <div class="wrap">
+    <div class="head"><h2>The question machine</h2><span class="src">Practice</span></div>
+    <div class="mach">
+      <div class="picker">
+        <button class="btn" id="mc-prev" aria-label="Previous sentence"><svg class="ic"><use href="#i-left"/></svg></button>
+        <span class="num" id="mc-num" aria-live="polite">Sentence 1 of 8</span>
+        <button class="btn" id="mc-next" aria-label="Next sentence"><svg class="ic"><use href="#i-right"/></svg></button>
+        <button class="btn" id="mc-say"><svg class="ic"><use href="#i-sound"/></svg>Hear it</button>
+      </div>
+      <div class="belt"><div class="blocks" id="mc-blocks"><div class="mb"><span class="blk s">Henry</span><span class="role">subject</span></div><div class="mb"><span class="blk v">solved</span><span class="role">verb</span></div><div class="mb"><span class="blk o">the crime</span><span class="role">object</span></div></div></div>
+      <div class="mctl">
+        <button class="btn sbtn big" id="mc-s">Ask about the subject</button>
+        <button class="btn obtn big" id="mc-o">Ask about the object</button>
+        <button class="btn big" id="mc-back"><svg class="ic"><use href="#i-undo"/></svg>Back to the sentence</button>
+      </div>
+      <div class="mout">
+        <p class="rule" id="mc-rule">Predict first! Then press a button.</p>
+        <p class="answer" id="mc-ans"><span class="who">Answer</span>…</p>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>Predict, then press</b>Before pressing a button, students say the question aloud. The last three sentences come from the TB Practice Time: John saw the history teacher. My mom bought new shoes for me. Sally is talking to Rachel. Point out <i>does</i> (present simple) and <i>is</i> (present continuous) as other helper verbs.</aside>
+</section>
+
+<section class="slide" id="mistakes" data-act="The grammar" data-title="Spot the mistake">
+  <div class="wrap">
+    <div class="head"><h2>Spot the mistake</h2><span class="src">Practice</span></div>
+    <p class="task">Detective check: is each question right or wrong? Vote first, then tap.</p>
+    <div class="cards4">
+      <div class="mcard" data-ok="0">
+        <p class="mq">Who did steal the chocolates?</p>
+        <div class="row"><button class="btn" data-v="1"><svg class="ic"><use href="#i-check"/></svg>Right</button><button class="btn" data-v="0"><svg class="ic"><use href="#i-cross"/></svg>Wrong</button><span class="verdict" aria-live="polite"></span></div>
+        <p class="fix reveal">Subject question, so no <i>did</i>: <b>Who stole the chocolates?</b></p>
+      </div>
+      <div class="mcard" data-ok="0">
+        <p class="mq">What did the raccoon stole?</p>
+        <div class="row"><button class="btn" data-v="1"><svg class="ic"><use href="#i-check"/></svg>Right</button><button class="btn" data-v="0"><svg class="ic"><use href="#i-cross"/></svg>Wrong</button><span class="verdict" aria-live="polite"></span></div>
+        <p class="fix reveal">After <i>did</i>, use the base verb: <b>What did the raccoon steal?</b></p>
+      </div>
+      <div class="mcard" data-ok="1">
+        <p class="mq">Who did Henry talk to?</p>
+        <div class="row"><button class="btn" data-v="1"><svg class="ic"><use href="#i-check"/></svg>Right</button><button class="btn" data-v="0"><svg class="ic"><use href="#i-cross"/></svg>Wrong</button><span class="verdict" aria-live="polite"></span></div>
+        <p class="fix reveal">Object question: Who + did + Henry + talk to. <b>Perfect!</b></p>
+      </div>
+      <div class="mcard" data-ok="0">
+        <p class="mq">What Tom played?</p>
+        <div class="row"><button class="btn" data-v="1"><svg class="ic"><use href="#i-check"/></svg>Right</button><button class="btn" data-v="0"><svg class="ic"><use href="#i-cross"/></svg>Wrong</button><span class="verdict" aria-live="polite"></span></div>
+        <p class="fix reveal">Object question, so add <i>did</i>: <b>What did Tom play?</b> The drums!</p>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>Thumbs up or down</b>Teams vote with thumbs up or down before you tap. Ask a student to say each wrong question correctly before you reveal the fix.</aside>
+</section>
+
+<section class="slide" id="listen" data-act="The scene" data-title="Max and Maisie's scene">
+  <div class="wrap">
+    <div class="head"><h2>Max and Maisie's scene</h2><span class="src">SB p. 89, Activity 3</span></div>
+    <div class="grid2">
+      <div class="scene-wrap">
+        <svg class="scene" id="ls-scene" viewBox="0 0 800 500" role="group" aria-label="Living room: Max on the sofa with popcorn, Maisie with a tennis racket, a cat asleep on a chair, a TV on a table">
+          <use href="#room"/>
+          <g id="ls-hots">
+            <rect class="hot" data-hot="sofa" data-name="the sofa" x="198" y="248" width="268" height="156" rx="20"/>
+            <rect class="hot" data-hot="shelf" data-name="the bookshelf" x="26" y="26" width="304" height="218" rx="8"/>
+            <rect class="hot" data-hot="tv" data-name="the TV" x="46" y="182" width="190" height="96" rx="10"/>
+            <rect class="hot" data-hot="shoes" data-name="the shoes" x="80" y="392" width="120" height="28" rx="8"/>
+            <rect class="hot" data-hot="teddy" data-name="the teddy bear" x="238" y="258" width="54" height="88" rx="14"/>
+            <rect class="hot" data-hot="max" data-name="Max" x="336" y="196" width="74" height="222" rx="20"/>
+            <rect class="hot" data-hot="popcorn" data-name="the popcorn" x="326" y="292" width="84" height="62" rx="14"/>
+            <rect class="hot" data-hot="lamp" data-name="the lamp" x="418" y="62" width="104" height="66" rx="10"/>
+            <circle class="hot" data-hot="dart" data-name="the dartboard" cx="652" cy="86" r="38"/>
+            <rect class="hot" data-hot="racket" data-name="the tennis racket" x="634" y="76" width="62" height="82" rx="20"/>
+            <rect class="hot" data-hot="maisie" data-name="Maisie" x="564" y="150" width="84" height="296" rx="20"/>
+            <rect class="hot" data-hot="cat" data-name="the cat" x="686" y="276" width="92" height="58" rx="18"/>
+            <rect class="hot" data-hot="ball" data-name="the ball and racket" x="644" y="436" width="148" height="48" rx="14"/>
+            <rect class="hot" data-hot="soda" data-name="the can of soda" x="468" y="388" width="28" height="40" rx="6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="lpanel">
+        <p class="track-tag"><svg class="ic"><use href="#i-sound"/></svg>Track 4.15</p>
+        <p class="muted say">Max and Maisie are rehearsing a scene in a play. Listen and answer: tap the answer in the picture.</p>
+        <div class="qbox">
+          <div class="row"><span class="qnum" id="ls-num">Question 1 of 5</span><span class="dotsq" id="ls-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+          <p class="qbig hidden-q" id="ls-q" aria-live="polite">What is Max eating?</p>
+          <div class="row">
+            <button class="btn gold" id="ls-hear"><svg class="ic"><use href="#i-sound"/></svg>Hear it</button>
+            <button class="btn" id="ls-show"><svg class="ic"><use href="#i-eye"/></svg>Show question</button>
+          </div>
+          <p class="say" id="ls-fb" aria-live="polite"></p>
+          <div class="row reveal" id="ls-so">
+            <span class="say"><b>Subject or object question?</b></span>
+            <button class="btn sbtn" data-so="s">Subject</button><button class="btn obtn" data-so="o">Object</button>
+          </div>
+          <div class="row"><button class="btn dark reveal" id="ls-next">Next question<svg class="ic"><use href="#i-right"/></svg></button></div>
+        </div>
+        <div class="summary reveal" id="ls-sum"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>SB Activity 3</b>Play Track 4.15 from your book audio, or tap Hear it to read each question aloud. Students tap the answer in the picture, then decide: subject or object question? Answers: 1 popcorn (object), 2 Maisie (subject), 3 the cat (subject), 4 Max (subject), 5 the TV (object).</aside>
+</section>
+
+<section class="slide" id="memory" data-act="The scene" data-title="Cover and test">
+  <div class="wrap">
+    <div class="head"><h2>Cover and test</h2><span class="src">SB p. 89, Activity 4</span></div>
+    <div class="grid2">
+      <div class="scene-wrap covered" id="mm-wrap">
+        <svg class="scene" viewBox="0 0 800 500" role="img" aria-label="The living room scene with Max, Maisie and the cat"><use href="#room"/></svg>
+        <div class="cover" aria-hidden="true"><i></i><i></i></div>
+        <span class="count-big" id="mm-count" hidden>30</span>
+      </div>
+      <div class="lpanel">
+        <p class="say"><b>Look for 30 seconds. Then the curtain closes.</b> Who remembers the most?</p>
+        <div class="row">
+          <button class="btn gold big" id="mm-look"><svg class="ic"><use href="#i-eye"/></svg>Look for 30 seconds</button>
+          <button class="btn" id="mm-toggle"><svg class="ic"><use href="#i-curtain"/></svg>Open curtain</button>
+        </div>
+        <div class="prompts" aria-label="Question starters"><span class="prompt">Who is…?</span><span class="prompt">What is…?</span><span class="prompt">What does…?</span><span class="prompt">Who does…?</span></div>
+        <div class="qcard">
+          <div class="row"><span class="qnum" id="mm-num">Question card 1 of 12</span><span class="tag" id="mm-tag"></span></div>
+          <p class="qbig" id="mm-q">Who is holding a tennis racket?</p>
+          <p class="say ok-msg reveal" id="mm-a"></p>
+          <div class="row">
+            <button class="btn" id="mm-ans"><svg class="ic"><use href="#i-eye"/></svg>Show answer</button>
+            <button class="btn dark" id="mm-next">Next card<svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <p class="muted say">Your turn: make two more subject questions and two more object questions for your partner.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>SB Activity 4</b>Students look for 30 seconds, then the picture is covered. In pairs they test each other, making two more subject questions and two more object questions. Use the question cards for ideas or for a whole-class quiz.</aside>
+</section>
+
+<section class="slide" id="book-review" data-act="Activity Book" data-title="A book review">
+  <div class="wrap">
+    <div class="head"><h2>A book review</h2><span class="src">AB p. 74, Activity 1</span></div>
+    <div class="review">
+      <div class="clip">
+        <svg class="cov" viewBox="0 0 240 320" role="img" aria-label="Book cover: Springtime in Japan by P. S. Mason"><use href="#cover"/></svg>
+        <h3>New this month</h3>
+        <p>The new book by the world-famous author P.S. Mason is set in Japan. The main character, Kimiko, lives in Tokyo. She is an elementary school teacher. She teaches eight-year-old children.</p>
+      </div>
+      <div>
+        <p class="task">Read. Match the questions to the answers. Then mark S (subject) or O (object).</p>
+        <p class="choices"><span><b>a</b>Eight-year-old children</span><span><b>b</b>Kimiko</span><span><b>c</b>P. S. Mason</span><span><b>d</b>A book about Japan</span></p>
+        <div class="mtable" id="br-table">
+          <div class="mline" data-ans="c" data-so="S"><span>1 Who wrote this book?</span><button class="slot" data-cycle="a,b,c,d" aria-label="Answer letter">?</button><button class="slot so" data-cycle="S,O" aria-label="S or O">?</button></div>
+          <div class="mline" data-ans="d" data-so="O"><span>2 What did P. S. Mason write?</span><button class="slot" data-cycle="a,b,c,d" aria-label="Answer letter">?</button><button class="slot so" data-cycle="S,O" aria-label="S or O">?</button></div>
+          <div class="mline" data-ans="b" data-so="S"><span>3 Who lives in Tokyo?</span><button class="slot" data-cycle="a,b,c,d" aria-label="Answer letter">?</button><button class="slot so" data-cycle="S,O" aria-label="S or O">?</button></div>
+          <div class="mline" data-ans="a" data-so="O"><span>4 Who does Kimiko teach?</span><button class="slot" data-cycle="a,b,c,d" aria-label="Answer letter">?</button><button class="slot so" data-cycle="S,O" aria-label="S or O">?</button></div>
+        </div>
+        <div class="row" style="margin-top:var(--gap)">
+          <button class="btn gold" id="br-check"><svg class="ic"><use href="#i-check"/></svg>Check</button>
+          <button class="btn" id="br-show"><svg class="ic"><use href="#i-eye"/></svg>Show answers</button>
+          <span class="say" id="br-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>AB Activity 1</b>Tap a box to change it. Answers: 1 c, S. 2 d, O. 3 b, S. 4 a, O. Ask: Which questions use <i>did</i> or <i>does</i>? (2 and 4, the object questions.)</aside>
+</section>
+
+<section class="slide" id="jakes-lines" data-act="Activity Book" data-title="Jake's lines">
+  <div class="wrap">
+    <div class="head"><h2>Jake's lines</h2><span class="src">AB p. 74, Activity 2</span></div>
+    <p class="ctx">In the story <i>Learning Your Lines</i>, the Mills triplets help Jake learn his lines for the play.</p>
+    <p class="task">Make a subject question and an object question with Who or What. Then answer. Tap a box to choose.</p>
+    <div class="lines3">
+      <div class="lcard">
+        <p class="st"><span class="letter">a</span>The triplets helped Jake.</p>
+        <p class="fq"><button class="slot" data-cycle="Who,What" data-ans="Who">?</button> helped Jake?<span class="a" data-a="The triplets did."></span></p>
+        <p class="fq"><button class="slot" data-cycle="Who,What" data-ans="Who">?</button> did the triplets help?<span class="a" data-a="Jake."></span></p>
+      </div>
+      <div class="lcard">
+        <p class="st"><span class="letter">b</span>Jake wrote his lines in the footprints.</p>
+        <p class="fq"><button class="slot" data-cycle="Who,What" data-ans="Who">?</button> wrote his lines in the footprints?<span class="a" data-a="Jake did."></span></p>
+        <p class="fq"><button class="slot" data-cycle="Who,What" data-ans="What">?</button> did Jake write in the footprints?<span class="a" data-a="His lines."></span></p>
+      </div>
+      <div class="lcard">
+        <p class="st"><span class="letter">c</span>Jake thanked Madison, Michael, and Matt.</p>
+        <p class="fq"><button class="slot" data-cycle="Who,What" data-ans="Who">?</button> thanked Madison, Michael, and Matt?<span class="a" data-a="Jake did."></span></p>
+        <p class="fq"><button class="slot" data-cycle="Who,What" data-ans="Who">?</button> did Jake thank?<span class="a" data-a="Madison, Michael, and Matt."></span></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:var(--gap)"><button class="btn" id="jl-show"><svg class="ic"><use href="#i-eye"/></svg>Show all answers</button></div>
+  </div>
+  <aside class="tn"><b>AB Activity 2</b>Students write the questions in their books. Answers: a) Who helped Jake? The triplets did. Who did the triplets help? Jake. b) Who wrote his lines in the footprints? Jake did. What did Jake write in the footprints? His lines. c) Who thanked Madison, Michael, and Matt? Jake did. Who did Jake thank? Madison, Michael, and Matt.</aside>
+</section>
+
+<section class="slide" id="phone-puzzle" data-act="Activity Book" data-title="Who called who?">
+  <div class="wrap">
+    <div class="head"><h2>Who called who?</h2><span class="src">AB p. 75, Activity 3</span></div>
+    <div class="puzzle">
+      <div>
+        <p class="clue">George called Fred, but Bill called George. Jack called Bill, and Fred called Jack.</p>
+        <p class="say" style="margin:.6em 0 .2em"><b>Jack called first.</b> Tap the boxes to put the names in order.</p>
+        <div class="loop" id="pz-loop">
+          <svg class="arrows" viewBox="0 0 100 80" aria-hidden="true">
+            <defs><marker id="pz-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#2b0f2e"/></marker></defs>
+            <g fill="none" stroke="#2b0f2e" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#pz-ah)">
+              <path d="M31 12Q50 4 69 12"/><path d="M88 26Q96 40 88 54"/><path d="M69 68Q50 76 31 68"/><path d="M12 54Q4 40 12 26"/>
+            </g>
+          </svg>
+          <div class="node fixed" style="left:20%;top:17%;--i:0"><span class="ph"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="nm">Jack</span></div>
+          <div class="node" style="left:80%;top:17%;--i:1"><span class="idx">1</span><span class="ph"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><button class="slot" data-cycle="Bill,George,Fred" data-ans="Bill" aria-label="Name 1">?</button></div>
+          <div class="node" style="left:80%;top:83%;--i:2"><span class="idx">2</span><span class="ph"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><button class="slot" data-cycle="Bill,George,Fred" data-ans="George" aria-label="Name 2">?</button></div>
+          <div class="node" style="left:20%;top:83%;--i:3"><span class="idx">3</span><span class="ph"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><button class="slot" data-cycle="Bill,George,Fred" data-ans="Fred" aria-label="Name 3">?</button></div>
+        </div>
+        <p class="say" id="pz-msg" aria-live="polite"></p>
+      </div>
+      <div>
+        <p class="task">Now answer. Tap a question to check.</p>
+        <div class="qgrid">
+          <span class="tag s">subject questions</span><span class="tag o">object questions</span>
+          <button class="qq" data-a="George.">a Who called Fred?</button><button class="qq" data-a="Fred.">Who did George call?</button>
+          <button class="qq" data-a="Bill.">b Who called George?</button><button class="qq" data-a="George.">Who did Bill call?</button>
+          <button class="qq" data-a="Jack.">c Who called Bill?</button><button class="qq" data-a="Bill.">Who did Jack call?</button>
+          <button class="qq" data-a="Fred.">d Who called Jack?</button><button class="qq" data-a="Jack.">Who did Fred call?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>AB Activity 3</b>The order is Jack, Bill, George, Fred, and then back to Jack. Contrast the pairs: Who called Fred? (George, the subject) and Who did George call? (Fred, the object).</aside>
+</section>
+
+<section class="slide" id="underlined" data-act="Activity Book" data-title="Ask about the underlined words">
+  <div class="wrap">
+    <div class="head"><h2>Ask about the underlined words</h2><span class="src">AB p. 75, Activity 4</span></div>
+    <p class="task">Write a question about the underlined words. Choose the right one.</p>
+    <div class="opts">
+      <div class="ocard">
+        <p class="st">Mike ate <span class="u">the chocolates</span>.</p>
+        <div class="obtn-list"><button class="opt">Who ate the chocolates?</button><button class="opt" data-ok="1">What did Mike eat?</button><button class="opt">What did Mike ate?</button></div>
+      </div>
+      <div class="ocard">
+        <p class="st">Susie talked to <span class="u">Rafaello</span>.</p>
+        <div class="obtn-list"><button class="opt" data-ok="1">Who did Susie talk to?</button><button class="opt">Who Susie talked to?</button><button class="opt">Who talked to Rafaello?</button></div>
+      </div>
+      <div class="ocard">
+        <p class="st"><span class="u">Margot</span> made her own lunch.</p>
+        <div class="obtn-list"><button class="opt">What did Margot make?</button><button class="opt">Who did make her own lunch?</button><button class="opt" data-ok="1">Who made her own lunch?</button></div>
+      </div>
+      <div class="ocard">
+        <p class="st"><span class="u">The earthquake</span> damaged the house.</p>
+        <div class="obtn-list"><button class="opt">What did the earthquake damage?</button><button class="opt" data-ok="1">What damaged the house?</button><button class="opt">Who damaged the house?</button></div>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>AB Activity 4</b>Answers: What did Mike eat? Who did Susie talk to? Who made her own lunch? What damaged the house? Ask students why the wrong options are wrong.</aside>
+</section>
+
+<section class="slide" id="my-life" data-act="Activity Book" data-title="My life: yesterday">
+  <div class="wrap">
+    <div class="head"><h2>My life: yesterday</h2><span class="src">AB p. 75, My Life</span></div>
+    <p class="task">Answer the questions about yesterday. Then ask your partner.</p>
+    <div class="life">
+      <button class="lifecard"><span class="tag s">subject question</span><span class="lq">What happened to you?</span><span class="model">I lost my pencil case. Then I found it!</span></button>
+      <button class="lifecard"><span class="tag o">object question</span><span class="lq">Who did you talk to?</span><span class="model">I talked to my grandma on the phone.</span></button>
+      <button class="lifecard"><span class="tag s">subject question</span><span class="lq">Who talked to you?</span><span class="model">My teacher talked to me about my project.</span></button>
+      <button class="lifecard"><span class="tag o">object question</span><span class="lq">What did you see?</span><span class="model">I saw a rainbow after the rain.</span></button>
+    </div>
+    <div class="pair-note">
+      <div class="pn"><span class="big">Who did <b class="s">you</b> talk to?</span><br><b class="s">You</b> talked to someone. Who is the object.</div>
+      <div class="pn"><span class="big">Who talked to <b class="o">you</b>?</span><br>Someone talked to <b class="o">you</b>. Who is the subject.</div>
+      <div class="spot-box"><button class="btn gold big" id="ml-spot"><svg class="ic"><use href="#i-shuffle"/></svg>Pick a question</button></div>
+    </div>
+  </div>
+  <aside class="tn"><b>AB My Life</b>Tap a card to show a model answer. Students write their own answers, then ask a partner. Use Pick a question for quick-fire speaking. Focus on the pair: Who did you talk to? versus Who talked to you?</aside>
+</section>
+
+<section class="slide" id="story-riddles" data-act="Finale" data-title="Story riddles">
+  <div class="wrap">
+    <div class="head"><h2>Story riddles</h2><span class="src">Fun Corner</span></div>
+    <p class="task">Which story is it? Then say: is it a subject or an object question?</p>
+    <div class="riddles">
+      <button class="rcard"><span class="in"><span class="f">Who does the shoe fit?</span><span class="b"><b>Cinderella</b><span class="tag o">object question</span></span></span></button>
+      <button class="rcard"><span class="in"><span class="f">Who ate my porridge?</span><span class="b"><b>Goldilocks</b><span>Goldilocks and the Three Bears</span><span class="tag s">subject question</span></span></span></button>
+      <button class="rcard"><span class="in"><span class="f">What did the queen give to the girl?</span><span class="b"><b>An apple</b><span>Snow White</span><span class="tag o">object question</span></span></span></button>
+      <button class="rcard"><span class="in"><span class="f">Who blew the house down?</span><span class="b"><b>The big bad wolf</b><span>The Three Little Pigs</span><span class="tag s">subject question</span></span></span></button>
+      <button class="rcard"><span class="in"><span class="f">What did Jack climb?</span><span class="b"><b>A beanstalk</b><span>Jack and the Beanstalk</span><span class="tag o">object question</span></span></span></button>
+      <button class="rcard"><span class="in"><span class="f">Who was in Grandma's bed?</span><span class="b"><b>The wolf</b><span>Little Red Riding Hood</span><span class="tag s">subject question</span></span></span></button>
+    </div>
+  </div>
+  <aside class="tn"><b>Fun Corner</b>Based on the TB Fun Corner: teams guess the story, then say whether it is a subject or an object question. Challenge: each team writes one story riddle for the others.</aside>
+</section>
+
+<section class="slide s-game" id="game" data-act="Finale" data-title="Catch the masked bandit!">
+  <div class="wrap">
+    <div class="head"><h2>Catch the masked bandit!</h2><span class="src">Team game</span></div>
+    <div class="game" id="g">
+      <div class="play">
+        <div class="bwrap">
+          <div class="teams" id="g-teams"></div>
+          <svg class="board" id="g-board" viewBox="0 0 1000 600" role="img" aria-label="Game board: a road through the town at night, from the candy store to the forest">
+            <rect width="1000" height="600" fill="url(#g-sky)"/>
+            <g><path d="M143 203l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="86" cy="137" r="1.1" fill="#fff" opacity="0.64"/><circle cx="701" cy="113" r="1.2" fill="#fff" opacity="0.57"/><circle cx="116" cy="125" r="1.8" fill="#fff" opacity="0.84"/><path d="M385 175l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="294" cy="164" r="1.5" fill="#fff" opacity="0.49"/><circle cx="270" cy="57" r="2.1" fill="#fff" opacity="0.55"/><circle cx="60" cy="96" r="1.0" fill="#fff" opacity="0.66"/><circle cx="596" cy="36" r="2.2" fill="#fff" opacity="0.55"/><circle cx="14" cy="27" r="1.0" fill="#fff" opacity="0.49"/><circle cx="421" cy="100" r="1.1" fill="#fff" opacity="0.74"/><circle cx="176" cy="149" r="1.1" fill="#fff" opacity="0.73"/><circle cx="605" cy="43" r="2.3" fill="#fff" opacity="0.95"/><circle cx="126" cy="172" r="1.3" fill="#fff" opacity="0.76"/><circle cx="49" cy="93" r="1.8" fill="#fff" opacity="0.84"/><circle cx="92" cy="89" r="1.8" fill="#fff" opacity="0.68"/><circle cx="574" cy="12" r="1.4" fill="#fff" opacity="0.67"/><circle cx="217" cy="111" r="1.1" fill="#fff" opacity="0.76"/><path d="M108 184l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="497" cy="173" r="2.0" fill="#fff" opacity="0.66"/><circle cx="402" cy="95" r="1.5" fill="#fff" opacity="0.78"/><circle cx="175" cy="204" r="1.1" fill="#fff" opacity="0.94"/><circle cx="177" cy="228" r="1.8" fill="#fff" opacity="0.46"/><circle cx="66" cy="56" r="1.8" fill="#fff" opacity="0.93"/><circle cx="356" cy="41" r="1.2" fill="#fff" opacity="0.49"/><path d="M555 163l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="452" cy="171" r="1.5" fill="#fff" opacity="0.89"/><circle cx="173" cy="174" r="2.1" fill="#fff" opacity="0.70"/><circle cx="104" cy="19" r="1.2" fill="#fff" opacity="0.76"/><circle cx="89" cy="189" r="1.0" fill="#fff" opacity="0.54"/><circle cx="457" cy="138" r="1.2" fill="#fff" opacity="0.69"/><circle cx="71" cy="157" r="1.4" fill="#fff" opacity="0.81"/><circle cx="718" cy="32" r="1.6" fill="#fff" opacity="0.70"/><circle cx="635" cy="20" r="1.5" fill="#fff" opacity="0.89"/><circle cx="234" cy="199" r="1.8" fill="#fff" opacity="0.89"/><circle cx="42" cy="146" r="1.9" fill="#fff" opacity="0.65"/><circle cx="74" cy="52" r="1.2" fill="#fff" opacity="0.48"/><circle cx="357" cy="117" r="1.0" fill="#fff" opacity="0.84"/><path d="M336 184l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="351" cy="62" r="1.2" fill="#fff" opacity="0.56"/><circle cx="115" cy="36" r="2.3" fill="#fff" opacity="0.64"/><circle cx="738" cy="116" r="1.5" fill="#fff" opacity="0.77"/><circle cx="239" cy="67" r="1.3" fill="#fff" opacity="0.67"/><path d="M108 188l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="254" cy="206" r="1.3" fill="#fff" opacity="0.48"/><circle cx="278" cy="78" r="2.3" fill="#fff" opacity="0.84"/><circle cx="320" cy="65" r="1.6" fill="#fff" opacity="0.62"/><circle cx="212" cy="72" r="1.8" fill="#fff" opacity="0.73"/><circle cx="441" cy="51" r="1.4" fill="#fff" opacity="0.54"/><circle cx="709" cy="161" r="1.8" fill="#fff" opacity="0.62"/><circle cx="448" cy="149" r="2.1" fill="#fff" opacity="0.82"/><circle cx="215" cy="134" r="1.0" fill="#fff" opacity="0.73"/><circle cx="471" cy="209" r="2.1" fill="#fff" opacity="0.71"/><circle cx="104" cy="174" r="1.7" fill="#fff" opacity="0.49"/><path d="M17 216l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><path d="M153 40l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="647" cy="100" r="1.7" fill="#fff" opacity="0.52"/><circle cx="688" cy="91" r="1.4" fill="#fff" opacity="0.64"/><circle cx="186" cy="150" r="1.7" fill="#fff" opacity="0.45"/><circle cx="682" cy="13" r="2.1" fill="#fff" opacity="0.79"/><circle cx="276" cy="41" r="1.9" fill="#fff" opacity="0.57"/><circle cx="333" cy="182" r="1.8" fill="#fff" opacity="0.72"/><circle cx="190" cy="189" r="1.1" fill="#fff" opacity="0.52"/><circle cx="214" cy="134" r="1.3" fill="#fff" opacity="0.55"/><circle cx="684" cy="106" r="2.3" fill="#fff" opacity="0.92"/><path d="M713 117l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff6c4"/><circle cx="464" cy="155" r="1.7" fill="#fff" opacity="0.91"/><circle cx="190" cy="131" r="1.7" fill="#fff" opacity="0.79"/><circle cx="62" cy="206" r="1.3" fill="#fff" opacity="0.87"/><circle cx="286" cy="38" r="1.0" fill="#fff" opacity="0.65"/></g>
+            <circle cx="520" cy="80" r="52" fill="#fff6c4" opacity=".12"/>
+            <circle cx="520" cy="80" r="34" fill="#fff3b8"/>
+            <circle cx="508" cy="72" r="7" fill="#f0e2a0"/><circle cx="530" cy="94" r="5" fill="#f0e2a0"/><circle cx="534" cy="68" r="3.5" fill="#f0e2a0"/>
+            <path d="M0 300C120 288 170 252 300 250S640 238 760 210S900 128 1000 110V600H0Z" fill="#271d5e"/>
+            <g fill="#1d1548">
+              <path d="M226 250v-46l30-26 30 26v46z"/><rect x="240" y="216" width="12" height="14" fill="#ffd76a"/><rect x="262" y="216" width="12" height="14" fill="#ffd76a"/>
+              <path d="M330 250v-38h70v38z"/><path d="M324 214l41-30 41 30z"/><rect x="346" y="224" width="12" height="12" fill="#ffd76a"/>
+              <path d="M600 236v-40l26-22 26 22v40z"/><rect x="618" y="204" width="14" height="14" fill="#ffd76a"/>
+            </g>
+            <g>
+              <path d="M820 150l28-80 28 80z" fill="#123b3a"/><path d="M850 126l32-96 32 96z" fill="#0f4a45"/><path d="M890 160l30-88 30 88z" fill="#155a52"/>
+              <path d="M940 120l26-82 26 82z" fill="#0f4a45"/><path d="M960 170l22-70 22 70z" fill="#123b3a"/><path d="M790 200l24-66 24 66z" fill="#155a52"/>
+              <text x="968" y="198" text-anchor="end" font-size="22" fill="#b6f0c8">Forest</text>
+            </g>
+            <path d="M0 420C150 404 300 394 460 392S820 398 1000 380V600H0Z" fill="#2f2476"/>
+            <g>
+              <path d="M240 392v-58l40-34 40 34v58z" fill="#3e3191"/><rect x="258" y="344" width="16" height="18" fill="#ffd76a"/><rect x="290" y="344" width="16" height="18" fill="#ffd76a"/>
+              <path d="M524 392v-72h142v72z" fill="#40338f"/><path d="M510 324l85-48 85 48z" fill="#5a2a6e"/>
+              <rect x="582" y="294" width="26" height="20" rx="4" fill="#ffe17a"/><path d="M586 300l5 5M600 298l4 9" stroke="#fff" stroke-width="2"/>
+              <rect x="540" y="336" width="24" height="24" fill="#ffd76a"/><rect x="626" y="336" width="24" height="24" fill="#ffd76a"/>
+              <rect x="582" y="346" width="26" height="46" fill="#2a1f5c"/>
+              <path d="M720 392c-4-40 2-70 10-96" stroke="#3a2a40" stroke-width="9" fill="none"/><circle cx="730" cy="290" r="34" fill="#1f5a4a"/><circle cx="706" cy="306" r="24" fill="#1a4d40"/><circle cx="752" cy="312" r="22" fill="#1a4d40"/>
+            </g>
+            <path d="M0 568C200 566 420 556 560 556S860 562 1000 526V600H0Z" fill="#372a88"/>
+            <g>
+              <rect x="22" y="446" width="140" height="104" fill="#a5365c"/>
+              <path d="M14 446h156l-8 24H22z" fill="#fff"/>
+              <path d="M22 446h20l-4 24H26zM62 446h20l-2 24H62zM102 446h20v24h-18zM142 446h20l4 24h-18z" fill="#ff7aa8"/>
+              <rect x="34" y="484" width="44" height="34" rx="4" fill="#ffd76a"/>
+              <circle cx="46" cy="502" r="6" fill="#ff7aa8"/><circle cx="62" cy="498" r="6" fill="#6fd0ff"/><circle cx="56" cy="510" r="5" fill="#b9f27a"/>
+              <rect x="98" y="484" width="40" height="66" fill="#5c1734"/>
+              <rect x="30" y="420" width="124" height="24" rx="6" fill="#ffe17a"/>
+              <text x="92" y="438" text-anchor="middle" font-size="17" fill="#6b1434">Candy store</text>
+            </g>
+            <g>
+              <path d="M300 550v-70l44-36 44 36v70z" fill="#3f3398"/><rect x="318" y="490" width="18" height="20" fill="#ffd76a"/><rect x="352" y="490" width="18" height="20" fill="#6c5ad0"/>
+              <path d="M640 550v-82h96v82z" fill="#3f3398"/><path d="M630 470l58-40 58 40z" fill="#4a3aa8"/><rect x="656" y="486" width="18" height="20" fill="#ffd76a"/><rect x="702" y="486" width="18" height="20" fill="#ffd76a"/>
+              <path d="M470 552c-3-30 0-52 6-70" stroke="#3a2a40" stroke-width="8" fill="none"/><circle cx="478" cy="470" r="26" fill="#1f5a4a"/><circle cx="460" cy="486" r="18" fill="#1a4d40"/>
+              <rect x="210" y="470" width="5" height="80" fill="#8a80c8"/><circle cx="212" cy="466" r="9" fill="#fff3b8"/><circle cx="212" cy="466" r="22" fill="#fff3b8" opacity=".15"/>
+              <rect x="800" y="470" width="5" height="80" fill="#8a80c8"/><circle cx="802" cy="466" r="9" fill="#fff3b8"/><circle cx="802" cy="466" r="22" fill="#fff3b8" opacity=".15"/>
+              <rect x="420" y="312" width="5" height="80" fill="#8a80c8"/><circle cx="422" cy="308" r="9" fill="#fff3b8"/><circle cx="422" cy="308" r="22" fill="#fff3b8" opacity=".15"/>
+            </g>
+            <path id="bd-road" d="M95 552C250 575 420 545 560 545S820 560 900 510S960 410 860 392S600 400 460 385S170 400 110 330S200 245 380 245S640 250 760 215S900 150 935 112" fill="none" stroke="#211857" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M95 552C250 575 420 545 560 545S820 560 900 510S960 410 860 392S600 400 460 385S170 400 110 330S200 245 380 245S640 250 760 215S900 150 935 112" fill="none" stroke="#5d4fc0" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="bd-prints"></g>
+            <g id="bd-spaces"></g>
+            <g id="bd-tokens"></g>
+          </svg>
+          <p class="bstat" id="g-stat"></p>
+        </div>
+        <div class="panel" id="g-panel" aria-live="polite"><p>The game is loading…</p></div>
+      </div>
+      <div class="over" id="g-over" hidden></div>
+    </div>
+  </div>
+  <aside class="tn"><b>How to run the game</b>Split the class into 2 to 4 teams. On each turn a team draws a card. Subject or object? and Build the question cards check themselves. For the other cards, the team says its answer aloud and you tap Right or Wrong. If a team is wrong on those cards, another team can steal 1 step. After every full round the raccoon runs 1 step. Use Undo turn to fix a wrong tap and Skip card to draw another card.</aside>
+</section>
+
+<section class="slide" id="case-closed" data-act="Finale" data-title="Case closed!">
+  <div class="wrap">
+    <div class="head"><h2>Case closed!</h2><span class="src">Wrap-up</span></div>
+    <div class="wrapup">
+      <div class="cans">
+        <div class="can"><span class="stars" data-can="1"></span><span>I can find the <b class="s">subject</b> and the <b class="o">object</b> in a sentence.</span></div>
+        <div class="can"><span class="stars" data-can="2"></span><span>I can ask subject questions: <b>Who stole the chocolates?</b></span></div>
+        <div class="can"><span class="stars" data-can="3"></span><span>I can ask object questions with <i>did</i>: <b>What did the raccoon steal?</b></span></div>
+        <div class="homework"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><span>Homework: finish Activity Book pp. 74–75.</span></div>
+        <p class="bigq"><b>Big Question: What makes going to a show so exciting?</b>You meet an actor after a show. Ask one subject question and one object question. Who made your costume? What did you do before the show?</p>
+      </div>
+      <div class="bow">
+        <svg viewBox="0 0 300 300" role="img" aria-label="The raccoon gives the chocolate back and says sorry">
+          <ellipse cx="150" cy="286" rx="120" ry="10" fill="#6b1434" opacity=".15"/>
+          <use href="#raccoon" x="40" y="80" width="210" height="210"/>
+          <path d="M150 18h118a14 14 0 0 1 14 14v42a14 14 0 0 1-14 14h-60l-26 24 4-24h-36a14 14 0 0 1-14-14V32a14 14 0 0 1 14-14z" fill="#fff" stroke="#2b0f2e" stroke-width="4"/>
+          <text x="206" y="62" text-anchor="middle" font-size="26" font-weight="700" fill="#6b1434" font-family="Andika, sans-serif">Sorry,</text>
+          <text x="206" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#2b0f2e" font-family="Andika, sans-serif">Mrs. Gardener!</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="tn"><b>Wrap-up</b>Students give themselves one to three stars for each I can. Homework: finish AB pp. 74–75. Link to the unit Big Question: in pairs, students interview an actor with one subject and one object question.</aside>
+</section>
+
+</main>
+<footer class="foot">
+  <button class="nav prev" id="b-prev"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg><span class="lbl">Back</span></button>
+  <span class="count" id="count">1 of 17</span>
+  <button class="nav next" id="b-next"><span class="lbl">Next</span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+</footer>
+<div class="pop prog" id="pop-prog" role="dialog" aria-label="Program" hidden><h3>Program</h3><ol id="prog-list"></ol></div>
+<div class="pop timerpop" id="pop-timer" role="dialog" aria-label="Timer" hidden>
+  <h3>Timer</h3><p>A countdown for pair work and team talk.</p>
+  <div class="row"><button class="btn" data-sec="30">30 s</button><button class="btn" data-sec="60">1 min</button><button class="btn" data-sec="120">2 min</button><button class="btn" data-sec="180">3 min</button><button class="btn" data-sec="300">5 min</button><button class="btn dark" data-sec="0">Stop</button></div>
+</div>
+<div class="notes" id="notes" role="region" aria-label="Teacher notes" hidden>
+  <button class="x" id="notes-close" aria-label="Close notes"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg></button>
+  <div id="notes-body"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- sound ---------- */
+let actx = null;
+let soundOn = store.get('cpp5-4b-sound', true);
+function ac() {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } }
+  if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  return actx;
+}
+function tone(f, dur, type, vol, when, slide) {
+  const c = actx, t = c.currentTime + (when || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.linearRampToValueAtTime(f + slide, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.03);
+}
+const SFX = {
+  ok() { tone(660, .12, 'triangle', .16); tone(990, .2, 'triangle', .16, .1); },
+  bad() { tone(196, .16, 'square', .07); tone(147, .26, 'square', .07, .12); },
+  pop() { tone(740, .07, 'triangle', .12); },
+  hop() { tone(480, .08, 'triangle', .12, 0, 240); },
+  sneak() { [392, 349, 330, 294].forEach((f, i) => tone(f, .09, 'square', .05, i * .08)); },
+  ring() { for (let i = 0; i < 6; i++) tone(i % 2 ? 1320 : 1180, .07, 'square', .05, i * .08); },
+  win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, .22, 'triangle', .16, i * .11)); },
+  lose() { [392, 370, 349, 262].forEach((f, i) => tone(f, .3, 'sawtooth', .07, i * .22)); },
+  draw() { tone(300, .14, 'sine', .1, 0, 500); },
+  buzz() { tone(120, .5, 'square', .09); }
+};
+function play(n) { if (!soundOn) return; try { if (ac()) SFX[n](); } catch (e) {} }
+
+/* ---------- speech ---------- */
+let voice = null;
+function pickVoice() {
+  try {
+    const vs = speechSynthesis.getVoices();
+    voice = vs.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Ava|Allison/i.test(v.name))
+      || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+  } catch (e) { voice = null; }
+}
+try { if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); } } catch (e) {}
+function say(text) {
+  try {
+    if (!('speechSynthesis' in window)) throw 0;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; if (voice) u.voice = voice; u.rate = .88;
+    speechSynthesis.speak(u);
+    return true;
+  } catch (e) { toast('This browser can’t read aloud. Read the question to the class.'); return false; }
+}
+
+/* ---------- toast ---------- */
+let toastT = 0;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200);
+}
+function hideToast() { clearTimeout(toastT); $('#toast').classList.remove('on'); }
+
+/* ---------- deck ---------- */
+const deck = $('#deck');
+const slides = $$('.slide', deck);
+const acts = [];
+slides.forEach(s => { const a = s.dataset.act; if (!acts.includes(a)) acts.push(a); });
+const actName = s => `Act ${acts.indexOf(s.dataset.act) + 1}: ${s.dataset.act}`;
+let cur = 0;
+const seen = new Set([0]);
+const enterHooks = {};
+const leaveHooks = {};
+
+function goTo(i, smooth = true) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  setCur(i);
+}
+function setCur(i) {
+  if (i === cur && seen.has(i) && document.body.dataset.ready) return;
+  const prev = slides[cur];
+  if (prev && i !== cur && leaveHooks[prev.id]) leaveHooks[prev.id]();
+  cur = i; seen.add(i);
+  const s = slides[i];
+  $('#act').textContent = actName(s);
+  $('#count').textContent = `${i + 1} of ${slides.length}`;
+  $('#b-prev').disabled = i === 0;
+  $('#b-next').disabled = i === slides.length - 1;
+  $$('#dots button').forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', seen.has(k) && k !== i); d.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+  $$('#pop-prog button[data-i]').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  slides.forEach((sl, k) => { sl.inert = k !== i; });
+  try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
+  fillNotes();
+  if (enterHooks[s.id]) enterHooks[s.id]();
+}
+let scrollT = 0;
+deck.addEventListener('scroll', () => {
+  clearTimeout(scrollT);
+  scrollT = setTimeout(() => {
+    const i = Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth));
+    if (i !== cur) setCur(i);
+  }, 110);
+}, { passive: true });
+const deckRO = new ResizeObserver(() => { deck.scrollTo({ left: cur * deck.clientWidth, behavior: 'auto' }); });
+deckRO.observe(deck);
+window.addEventListener('hashchange', () => {
+  const k = slides.findIndex(s => s.id === location.hash.slice(1));
+  if (k >= 0 && k !== cur) goTo(k);
+});
+
+$('#b-prev').addEventListener('click', () => goTo(cur - 1));
+$('#b-next').addEventListener('click', () => goTo(cur + 1));
+$('#dots').innerHTML = slides.map((s, k) => `<button data-i="${k}" aria-label="Slide ${k + 1}: ${esc(s.dataset.title)}"></button>`).join('');
+$('#dots').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) goTo(+b.dataset.i); });
+
+/* program menu */
+$('#prog-list').innerHTML = acts.map((a, n) => `<li><p class="actname">Act ${n + 1}: ${esc(a)}</p><ol>` +
+  slides.map((s, k) => s.dataset.act === a ? `<li><button data-i="${k}"><span class="n">${k + 1}</span><span>${esc(s.dataset.title)}</span></button></li>` : '').join('') +
+  '</ol></li>').join('');
+$('#pop-prog').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { closePops(); goTo(+b.dataset.i); } });
+
+function openPop(id, btn) {
+  const p = $(id), open = p.hidden;
+  closePops();
+  if (open) { p.hidden = false; btn.setAttribute('aria-expanded', 'true'); const f = p.querySelector('button'); if (f) f.focus(); }
+}
+function closePops() { ['#pop-prog', '#pop-timer'].forEach(id => { $(id).hidden = true; }); $$('[aria-haspopup]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+$('#b-prog').addEventListener('click', e => { e.stopPropagation(); openPop('#pop-prog', e.currentTarget); });
+$('#b-timer').addEventListener('click', e => { e.stopPropagation(); openPop('#pop-timer', e.currentTarget); });
+document.addEventListener('click', e => { if (!e.target.closest('.pop')) closePops(); });
+
+/* timer */
+let tEnd = 0, tInt = 0;
+function setClock(sec) {
+  clearInterval(tInt);
+  const clock = $('#clock'); clock.classList.remove('ring');
+  if (!sec) { clock.textContent = 'Timer'; $('#b-timer').setAttribute('aria-pressed', 'false'); return; }
+  tEnd = Date.now() + sec * 1000;
+  $('#b-timer').setAttribute('aria-pressed', 'true');
+  const tick = () => {
+    const left = Math.max(0, Math.round((tEnd - Date.now()) / 1000));
+    clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    if (left <= 0) { clearInterval(tInt); clock.classList.add('ring'); play('ring'); toast('Time’s up!'); setTimeout(() => { if (!tInt || Date.now() >= tEnd) setClock(0); }, 4000); }
+  };
+  tick(); tInt = setInterval(tick, 250);
+}
+$('#pop-timer').addEventListener('click', e => { const b = e.target.closest('button[data-sec]'); if (!b) return; setClock(+b.dataset.sec); closePops(); });
+
+/* sound toggle */
+function paintSound() {
+  const b = $('#b-sound'); b.setAttribute('aria-pressed', String(soundOn));
+  b.setAttribute('aria-label', soundOn ? 'Sound on' : 'Sound off');
+  b.querySelector('use').setAttribute('href', soundOn ? '#i-sound' : '#i-mute');
+}
+$('#b-sound').addEventListener('click', () => { soundOn = !soundOn; store.set('cpp5-4b-sound', soundOn); paintSound(); play('pop'); });
+paintSound();
+
+/* notes */
+function fillNotes() { const n = slides[cur].querySelector('aside.tn'); $('#notes-body').innerHTML = n ? n.innerHTML : 'No notes for this slide.'; }
+function toggleNotes(force) {
+  const p = $('#notes'), show = force == null ? p.hidden : force;
+  p.hidden = !show; $('#b-notes').setAttribute('aria-pressed', String(show));
+}
+$('#b-notes').addEventListener('click', () => toggleNotes());
+$('#notes-close').addEventListener('click', () => toggleNotes(false));
+
+/* fullscreen */
+async function toggleFull() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch (e) { toast('Full screen isn’t available here. Try your browser’s full screen key (F11).'); }
+}
+$('#b-full').addEventListener('click', toggleFull);
+
+/* keys */
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); goTo(cur + 1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); goTo(cur - 1); }
+  else if (k === 'Home') { e.preventDefault(); goTo(0); }
+  else if (k === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+  else if (k === 'f' || k === 'F') toggleFull();
+  else if (k === 'n' || k === 'N') toggleNotes();
+  else if (k === 'Escape') { closePops(); toggleNotes(false); }
+});
+
+/* ---------- shared behaviours ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const go = t.closest('[data-go]');
+  if (go) { goTo(go.dataset.go === 'next' ? cur + 1 : +go.dataset.go); return; }
+  const rv = t.closest('[data-reveal]');
+  if (rv) { const x = $(rv.dataset.reveal); if (x) { x.classList.add('show'); play('pop'); } return; }
+  const sy = t.closest('[data-say]');
+  if (sy) { say(sy.dataset.say); return; }
+  const sl = t.closest('.slot[data-cycle]');
+  if (sl && !sl.disabled) {
+    const vals = sl.dataset.cycle.split(',');
+    const v = vals[(vals.indexOf(sl.dataset.v) + 1) % vals.length];
+    sl.dataset.v = v; sl.textContent = v; sl.classList.add('filled'); sl.classList.remove('right', 'wrong');
+    play('pop');
+    sl.dispatchEvent(new CustomEvent('slotchange', { bubbles: true }));
+  }
+});
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+function showEl(el, on = true) { if (el) el.classList.toggle('show', on); }
+
+/* 1: curtain */
+function openCurtain() { const c = $('#curtain'); if (c && !c.classList.contains('opened')) setTimeout(() => c.classList.add('opened'), reduce ? 0 : 350); }
+
+/* 2: suspects */
+{
+  const LINES = {
+    tom: '<b>Tom</b> was playing the drums all day. Then he felt hungry and ate three chocolates. Only three!',
+    tim: '<b>Tim</b> was weeding the garden. That’s his alibi.',
+    tristan: '<b>Tristan</b> was washing Dad’s car all day. That’s his alibi.',
+    raccoon: 'Footprints in the mud, shiny foil in the attic, and a face in the tree. <b>It’s the masked bandit!</b>'
+  };
+  $$('#suspects .suspect').forEach(b => b.addEventListener('click', () => {
+    b.classList.add('open');
+    $('#sus-say').innerHTML = LINES[b.dataset.who];
+    if (b.dataset.who === 'raccoon') { b.querySelector('.plate').textContent = 'The raccoon'; showEl($('#sus-qa')); play('win'); }
+    else play('pop');
+  }));
+}
+
+/* 3: underline */
+{
+  let pen = 's';
+  const words = $$('#ul-sent .wd'), msg = $('#ul-msg');
+  $$('#underline .pen').forEach(p => p.addEventListener('click', () => {
+    pen = p.dataset.pen;
+    $$('#underline .pen').forEach(q => q.setAttribute('aria-pressed', String(q === p)));
+  }));
+  words.forEach(w => w.addEventListener('click', () => {
+    w.dataset.mark = w.dataset.mark === pen ? '' : pen;
+    w.classList.remove('right'); play('pop');
+  }));
+  $('#ul-check').addEventListener('click', () => {
+    let ok = true;
+    words.forEach(w => {
+      const good = (w.dataset.mark || '') === w.dataset.want;
+      if (!good) { ok = false; shake(w); }
+      w.classList.toggle('right', good && !!w.dataset.want);
+    });
+    if (ok) { msg.innerHTML = '<span class="ok-msg">Case solved! Blue does the action. Green is what it happens to.</span>'; showEl($('#ul-flow')); play('ok'); }
+    else { msg.innerHTML = '<span class="bad-msg">Not yet. Look again!</span>'; play('bad'); }
+  });
+  $('#ul-show').addEventListener('click', () => {
+    words.forEach(w => { w.dataset.mark = w.dataset.want; w.classList.toggle('right', !!w.dataset.want); });
+    msg.innerHTML = ''; showEl($('#ul-flow')); play('pop');
+  });
+  $('#ul-clear').addEventListener('click', () => {
+    words.forEach(w => { w.dataset.mark = ''; w.classList.remove('right'); });
+    msg.innerHTML = ''; showEl($('#ul-flow'), false);
+  });
+}
+
+/* 4: which question */
+$$('#which-question .qrow').forEach(r => r.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  if (b.dataset.pick === r.dataset.ans) { r.classList.add('ok'); showEl(r.querySelector('.ans')); play('ok'); }
+  else { shake(b); play('bad'); }
+}));
+
+/* 6: question machine */
+{
+  const MS = [
+    { s: 'Henry', v: 'solved', b: 'solve', x: 'did', o: 'the crime', ow: 'What' },
+    { s: 'the raccoon', v: 'stole', b: 'steal', x: 'did', o: 'the chocolates', ow: 'What' },
+    { s: 'Wendy', v: 'talked', b: 'talk', x: 'did', p: 'to', o: 'Mrs. Gardener', ow: 'Who' },
+    { s: 'Kimiko', v: 'teaches', b: 'teach', x: 'does', o: 'eight-year-old children', ow: 'Who' },
+    { s: 'Max', x: 'is', v: 'eating', b: 'eating', o: 'popcorn', ow: 'What', cont: 1 },
+    { s: 'John', v: 'saw', b: 'see', x: 'did', o: 'the history teacher', ow: 'Who' },
+    { s: 'my mom', v: 'bought', b: 'buy', x: 'did', o: 'new shoes', post: 'for me', ow: 'What' },
+    { s: 'Sally', x: 'is', v: 'talking', b: 'talking', p: 'to', o: 'Rachel', ow: 'Who', cont: 1 }
+  ];
+  let mi = 0, mode = 'st';
+  function toks(d, m) {
+    const T = [];
+    const add = (k, t, c, r) => T.push({ k, t, c, r });
+    if (m === 'oq') {
+      add('o', d.ow, 'q', 'question word'); add('x', d.x, 'x', 'helper verb'); add('s', d.s, 's', 'subject');
+      add('v', d.b, 'v', d.cont ? 'verb' : 'base verb');
+      if (d.p) add('p', d.p, 'p', ''); if (d.post) add('post', d.post, 'p', '');
+      add('end', '?', 'pt');
+    } else {
+      if (m === 'sq') add('s', 'Who', 'q', 'question word'); else add('s', cap(d.s), 's', 'subject');
+      if (d.cont) add('x', d.x, 'x', 'helper verb');
+      add('v', d.v, 'v', 'verb'); if (d.p) add('p', d.p, 'p', '');
+      add('o', d.o, 'o', 'object'); if (d.post) add('post', d.post, 'p', '');
+      add('end', m === 'sq' ? '?' : '.', 'pt');
+    }
+    return T;
+  }
+  const text = T => T.map(t => t.t).join(' ').replace(/ ([?.])$/, '$1');
+  function render(anim) {
+    const d = MS[mi], T = toks(d, mode), box = $('#mc-blocks');
+    const first = new Map();
+    if (anim) $$('.mb', box).forEach(el => first.set(el.dataset.k, { r: el.getBoundingClientRect(), t: el.firstElementChild.textContent }));
+    box.innerHTML = T.map(t => t.c === 'pt'
+      ? `<div class="mb" data-k="${t.k}"><span class="mark-q">${t.t}</span></div>`
+      : `<div class="mb" data-k="${t.k}"><span class="blk ${t.c}">${esc(t.t)}</span><span class="role">${t.r || '&nbsp;'}</span></div>`).join('');
+    if (anim && !reduce) {
+      $$('.mb', box).forEach(el => {
+        const f = first.get(el.dataset.k);
+        if (!f) { el.classList.add('new'); return; }
+        const r = el.getBoundingClientRect(), dx = f.r.left - r.left, dy = f.r.top - r.top;
+        if (f.t !== el.firstElementChild.textContent) el.classList.add('flip');
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.25,.5,1)' });
+      });
+    }
+    $('#mc-num').textContent = `Sentence ${mi + 1} of ${MS.length}`;
+    const xw = d.x, ans = $('#mc-ans'), rule = $('#mc-rule');
+    if (mode === 'st') { rule.innerHTML = 'Predict first! Say the question, then press a button.'; ans.innerHTML = '<span class="who">Answer</span>…'; }
+    else if (mode === 'sq') {
+      rule.innerHTML = `<b class="s">Subject question:</b> <span class="hl-q">Who</span> takes the place of the subject. Nothing else moves.${d.cont ? '' : ' No <i>did</i>!'}`;
+      ans.innerHTML = `<span class="who">Answer</span>${esc(cap(d.s))} ${xw === 'did' ? 'did' : xw}.`;
+    } else {
+      rule.innerHTML = d.cont
+        ? `<b class="o">Object question:</b> the helper verb <span class="hl-x">${xw}</span> jumps in front of the subject.`
+        : `<b class="o">Object question:</b> <span class="hl-q">${d.ow}</span> + <span class="hl-x">${xw}</span> + subject + base verb. <i>${esc(d.v)}</i> becomes <i>${esc(d.b)}</i>.`;
+      ans.innerHTML = `<span class="who">Answer</span>${esc(cap(d.o))}.`;
+    }
+    $('#mc-s').setAttribute('aria-pressed', String(mode === 'sq'));
+    $('#mc-o').setAttribute('aria-pressed', String(mode === 'oq'));
+  }
+  const setMode = m => { if (m === mode) return; mode = m; render(true); play(m === 'st' ? 'pop' : 'hop'); };
+  $('#mc-s').addEventListener('click', () => setMode('sq'));
+  $('#mc-o').addEventListener('click', () => setMode('oq'));
+  $('#mc-back').addEventListener('click', () => setMode('st'));
+  const step = d => { mi = (mi + d + MS.length) % MS.length; mode = 'st'; render(false); if (!reduce) $$('#mc-blocks .mb').forEach(el => el.classList.add('new')); play('pop'); };
+  $('#mc-prev').addEventListener('click', () => step(-1));
+  $('#mc-next').addEventListener('click', () => step(1));
+  $('#mc-say').addEventListener('click', () => say(text(toks(MS[mi], mode))));
+  render(false);
+}
+
+/* 7: mistakes */
+$$('#mistakes .mcard').forEach(c => c.addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  const right = b.dataset.v === c.dataset.ok, v = c.querySelector('.verdict');
+  v.className = 'verdict ' + (right ? 'ok-msg' : 'bad-msg');
+  v.textContent = right ? 'Well spotted!' : 'Look again!';
+  if (right) { c.classList.add('ok', 'done'); showEl(c.querySelector('.fix')); play('ok'); }
+  else { shake(b); play('bad'); }
+}));
+
+/* 8: listen */
+{
+  const LQ = [
+    { q: 'What is Max eating?', hot: 'popcorn', t: 'o', a: 'Popcorn. Max is eating popcorn.', hint: { max: 'Yes, that’s Max! But what is he eating?' } },
+    { q: 'Who is wearing shoes?', hot: 'maisie', t: 's', a: 'Maisie is wearing shoes.', hint: { max: 'Look at his feet: socks, no shoes!', shoes: 'Nobody is wearing those shoes. They’re under the table!' } },
+    { q: 'What’s sleeping on the chair?', hot: 'cat', t: 's', a: 'The cat is sleeping on the chair.' },
+    { q: 'Who took off their shoes?', hot: 'max', t: 's', a: 'Max took off his shoes. They’re under the table!', hint: { shoes: 'Yes, those are the shoes! But who took them off?' } },
+    { q: 'What did Max turn on?', hot: 'tv', t: 'o', a: 'Max turned on the TV.', hint: { max: 'Max turned something on. What did he turn on?' } }
+  ];
+  let qi = 0, found = false, done = false;
+  const res = [];
+  const hots = $$('#ls-hots .hot');
+  hots.forEach(h => { h.setAttribute('tabindex', '0'); h.setAttribute('role', 'button'); h.setAttribute('aria-label', h.dataset.name); });
+  function show() {
+    const q = LQ[qi];
+    found = false; done = false;
+    $('#ls-num').textContent = `Question ${qi + 1} of ${LQ.length}`;
+    $('#ls-q').textContent = q.q; $('#ls-q').classList.add('hidden-q');
+    $('#ls-fb').innerHTML = '';
+    $$('#ls-dots i').forEach((d, k) => { d.className = k < qi ? 'done' : k === qi ? 'on' : ''; });
+    hots.forEach(h => h.classList.remove('found', 'miss'));
+    showEl($('#ls-so'), false); showEl($('#ls-next'), false); showEl($('#ls-sum'), false);
+  }
+  $('#ls-hear').addEventListener('click', () => say(LQ[qi].q));
+  $('#ls-show').addEventListener('click', () => { $('#ls-q').classList.remove('hidden-q'); play('pop'); });
+  function pick(h) {
+    if (found) return;
+    const q = LQ[qi], k = h.dataset.hot;
+    if (k === q.hot) {
+      found = true; h.classList.add('found');
+      $('#ls-q').classList.remove('hidden-q');
+      $('#ls-fb').innerHTML = `<span class="ok-msg">${esc(q.a)}</span>`;
+      showEl($('#ls-so')); play('ok');
+    } else {
+      h.classList.remove('miss'); void h.getBoundingClientRect(); h.classList.add('miss');
+      setTimeout(() => h.classList.remove('miss'), 900);
+      $('#ls-fb').innerHTML = `<span class="bad-msg">${esc((q.hint && q.hint[k]) || `That’s ${h.dataset.name}. Try again!`)}</span>`;
+      play('bad');
+    }
+  }
+  hots.forEach(h => {
+    h.addEventListener('click', () => pick(h));
+    h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(h); } });
+  });
+  $('#ls-so').addEventListener('click', e => {
+    const b = e.target.closest('[data-so]'); if (!b || done) return;
+    const q = LQ[qi];
+    if (b.dataset.so === q.t) {
+      done = true; res[qi] = true;
+      $('#ls-fb').insertAdjacentHTML('beforeend', `<br><b class="${q.t}">Yes! It’s ${q.t === 's' ? 'a subject' : 'an object'} question.</b>`);
+      showEl($('#ls-so'), false); showEl($('#ls-next')); play('ok');
+      $('#ls-next').firstChild.textContent = qi === LQ.length - 1 ? 'See all answers' : 'Next question';
+    } else { shake(b); play('bad'); }
+  });
+  $('#ls-next').addEventListener('click', () => {
+    if (qi < LQ.length - 1) { qi++; show(); return; }
+    $$('#ls-dots i').forEach(d => { d.className = 'done'; });
+    showEl($('#ls-next'), false);
+    $('#ls-sum').innerHTML = LQ.map(q => `<div><span class="tag ${q.t}">${q.t === 's' ? 'subject' : 'object'}</span><span>${esc(q.q)}</span><b>${esc(q.a.split('.')[0])}.</b></div>`).join('') +
+      '<div><button class="btn" id="ls-again"><svg class="ic"><use href="#i-reset"/></svg>Start again</button></div>';
+    showEl($('#ls-sum')); play('win');
+    $('#ls-again').addEventListener('click', () => { qi = 0; show(); });
+  });
+  show();
+}
+
+/* 9: memory */
+{
+  const MQ = [
+    ['Who is holding a tennis racket?', 's', 'Maisie is.'],
+    ['What is Maisie holding?', 'o', 'A tennis racket.'],
+    ['What is sitting next to Max?', 's', 'A teddy bear.'],
+    ['What is Max wearing on his feet?', 'o', 'Yellow socks.'],
+    ['Who is wearing a cap?', 's', 'Maisie is.'],
+    ['What is the cat doing?', 'o', 'Sleeping.'],
+    ['What is hanging on the wall?', 's', 'A dartboard.'],
+    ['What did Max put under the table?', 'o', 'His shoes.'],
+    ['What is on the TV?', 's', 'A stage with red curtains.'],
+    ['What is Max holding?', 'o', 'A bowl of popcorn.'],
+    ['Who is standing up?', 's', 'Maisie is.'],
+    ['What does Maisie play?', 'o', 'Tennis!']
+  ];
+  let mq = 0, cd = 0, cdT = 0;
+  const wrap = $('#mm-wrap'), count = $('#mm-count'), tog = $('#mm-toggle');
+  function setCovered(c) {
+    wrap.classList.toggle('covered', c);
+    tog.lastChild.textContent = c ? 'Open curtain' : 'Close curtain';
+  }
+  function card() {
+    const q = MQ[mq];
+    $('#mm-num').textContent = `Question card ${mq + 1} of ${MQ.length}`;
+    $('#mm-q').textContent = q[0];
+    $('#mm-a').textContent = q[2]; showEl($('#mm-a'), false);
+    const tag = $('#mm-tag'); tag.className = 'tag'; tag.textContent = '';
+  }
+  $('#mm-ans').addEventListener('click', () => {
+    const q = MQ[mq]; showEl($('#mm-a')); play('pop');
+    const tag = $('#mm-tag'); tag.className = 'tag ' + q[1]; tag.textContent = q[1] === 's' ? 'subject question' : 'object question';
+  });
+  $('#mm-next').addEventListener('click', () => { mq = (mq + 1) % MQ.length; card(); play('pop'); });
+  tog.addEventListener('click', () => { clearInterval(cdT); count.hidden = true; setCovered(!wrap.classList.contains('covered')); play('pop'); });
+  $('#mm-look').addEventListener('click', () => {
+    clearInterval(cdT); setCovered(false); cd = 30; count.hidden = false; count.textContent = cd; play('pop');
+    cdT = setInterval(() => {
+      cd--; count.textContent = cd;
+      if (cd <= 0) { clearInterval(cdT); count.hidden = true; setCovered(true); play('ring'); }
+    }, 1000);
+  });
+  card();
+}
+
+/* 10: book review */
+{
+  const lines = $$('#br-table .mline'), msg = $('#br-msg');
+  $('#br-table').addEventListener('slotchange', () => { msg.textContent = ''; });
+  $('#br-check').addEventListener('click', () => {
+    let n = 0, tot = 0, filled = true;
+    lines.forEach(l => {
+      const [a, so] = $$('.slot', l);
+      [[a, l.dataset.ans], [so, l.dataset.so]].forEach(([s, want]) => {
+        tot++;
+        if (!s.dataset.v) { filled = false; return; }
+        const ok = s.dataset.v === want; if (ok) n++;
+        s.classList.toggle('right', ok); s.classList.toggle('wrong', !ok);
+      });
+    });
+    if (n === tot) { msg.innerHTML = '<span class="ok-msg">All correct! Great reading.</span>'; play('ok'); }
+    else { msg.innerHTML = `<span class="bad-msg">${n} of ${tot} correct.${filled ? '' : ' Fill every box.'}</span>`; play('bad'); }
+  });
+  $('#br-show').addEventListener('click', () => {
+    lines.forEach(l => { const [a, so] = $$('.slot', l);
+      [[a, l.dataset.ans], [so, l.dataset.so]].forEach(([s, v]) => { s.dataset.v = v; s.textContent = v; s.classList.add('filled', 'right'); s.classList.remove('wrong'); }); });
+    msg.textContent = ''; play('pop');
+  });
+}
+
+/* 11: Jake's lines */
+{
+  const check = s => {
+    const a = s.parentElement.querySelector('.a');
+    if (s.dataset.v === s.dataset.ans) { s.classList.add('right'); a.textContent = a.dataset.a; play('ok'); }
+    else { s.classList.add('wrong'); a.textContent = ''; play('bad'); }
+  };
+  $('#jakes-lines').addEventListener('slotchange', e => check(e.target));
+  $('#jl-show').addEventListener('click', () => {
+    $$('#jakes-lines .slot').forEach(s => { s.dataset.v = s.dataset.ans; s.textContent = s.dataset.ans; s.classList.add('filled', 'right'); s.classList.remove('wrong'); s.parentElement.querySelector('.a').textContent = s.parentElement.querySelector('.a').dataset.a; });
+    play('pop');
+  });
+}
+
+/* 12: phone puzzle */
+{
+  const loop = $('#pz-loop'), msg = $('#pz-msg'), slots = $$('#pz-loop .slot');
+  loop.addEventListener('slotchange', () => {
+    loop.classList.remove('solved'); msg.textContent = '';
+    if (slots.some(s => !s.dataset.v)) return;
+    let ok = true;
+    slots.forEach(s => { const g = s.dataset.v === s.dataset.ans; s.classList.toggle('right', g); s.classList.toggle('wrong', !g); if (!g) ok = false; });
+    if (ok) { loop.classList.add('solved'); msg.innerHTML = '<span class="ok-msg">Jack called Bill, Bill called George, George called Fred, and Fred called Jack!</span>'; play('ring'); }
+    else { msg.innerHTML = '<span class="bad-msg">Check the clues again!</span>'; play('bad'); }
+  });
+  $$('#phone-puzzle .qq').forEach(b => b.addEventListener('click', () => { b.classList.toggle('open'); if (b.classList.contains('open')) play('pop'); }));
+}
+
+/* 13: underlined words */
+$$('#underlined .ocard').forEach(c => c.addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  if (b.dataset.ok) { b.classList.add('right'); $$('.opt', c).forEach(o => { o.disabled = true; }); play('ok'); }
+  else { b.classList.add('wrong'); b.disabled = true; play('bad'); }
+}));
+
+/* 14: my life */
+{
+  const cards = $$('#my-life .lifecard');
+  let last = -1;
+  cards.forEach(c => c.addEventListener('click', () => { c.classList.toggle('open'); play('pop'); }));
+  $('#ml-spot').addEventListener('click', () => {
+    let k; do { k = Math.floor(Math.random() * cards.length); } while (k === last && cards.length > 1);
+    last = k;
+    cards.forEach((c, j) => c.classList.toggle('spot', j === k));
+    play('draw');
+  });
+}
+
+/* 15: story riddles */
+$$('#story-riddles .rcard').forEach(c => c.addEventListener('click', () => {
+  c.classList.toggle('flipped'); c.setAttribute('aria-pressed', String(c.classList.contains('flipped'))); play('pop');
+}));
+
+/* 17: stars */
+{
+  const saved = store.get('cpp5-4b-stars', {});
+  $$('#case-closed .stars').forEach(box => {
+    const k = box.dataset.can;
+    const paint = () => $$('button', box).forEach((b, j) => { const on = j < (saved[k] || 0); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    box.innerHTML = [1, 2, 3].map(n => `<button aria-label="${n} star${n > 1 ? 's' : ''}"><svg><use href="#i-star"/></svg></button>`).join('');
+    $$('button', box).forEach((b, j) => b.addEventListener('click', () => {
+      saved[k] = saved[k] === j + 1 ? 0 : j + 1; store.set('cpp5-4b-stars', saved); paint(); play(saved[k] ? 'ok' : 'pop');
+    }));
+    paint();
+  });
+}
+enterHooks.curtain = openCurtain;
+
+/* ---------- game: Catch the masked bandit ---------- */
+const TEAM_DEF = [
+  { name: 'Footprints', col: '#ff9f43', ic: 't-foot' },
+  { name: 'Flashlights', col: '#ff6fae', ic: 't-flash' },
+  { name: 'Magnifiers', col: '#ffd84d', ic: 't-mag' },
+  { name: 'Notebooks', col: '#b9a6ff', ic: 't-book' }
+];
+/* [raccoon head start, steps from there to the forest], tuned in a simulation for about 85% wins at 65% right answers */
+const SETTINGS = {
+  2: { short: [7, 10], normal: [9, 12], long: [12, 14] },
+  3: { short: [6, 7], normal: [8, 8], long: [11, 10] },
+  4: { short: [6, 7], normal: [7, 8], long: [10, 10] }
+};
+const TYPES = {
+  so: { label: 'Subject or object?', steps: 2 },
+  ask: { label: 'Ask about the highlighted words', steps: 3, steal: true },
+  fix: { label: 'Fix the question', steps: 3, steal: true },
+  build: { label: 'Build the question', steps: 4 },
+  story: { label: 'Story riddle', steps: 2, steal: true }
+};
+const WEIGHTS = [['so', .25], ['ask', .25], ['fix', .2], ['build', .15], ['story', .15]];
+const EVENTS = [
+  { k: 'lucky', title: 'Lucky footprint!', text: 'You found a fresh footprint. Move 2 steps.' },
+  { k: 'slip', title: 'Slippery foil!', text: 'You slipped on a shiny wrapper. Go back 1 step.' },
+  { k: 'sneak', title: 'Sneaky bandit!', text: 'The raccoon runs 1 step closer to the forest.' },
+  { k: 'break', title: 'Chocolate break!', text: 'The raccoon stops to eat a chocolate. It won’t run this round.' }
+];
+const DATA = {
+  so: [
+    ['Who stole the chocolates?', 's', 'The raccoon stole the chocolates. Who = the raccoon, the doer.'],
+    ['What did the raccoon steal?', 'o', 'The raccoon stole the chocolates. What = the chocolates.'],
+    ['Who solved the crime?', 's', 'Henry solved the crime. Who = Henry, the doer.'],
+    ['What did Henry solve?', 'o', 'Henry solved the crime. What = the crime.'],
+    ['Who was playing the drums?', 's', 'Tom was playing the drums. Who = Tom.'],
+    ['What was Tom playing?', 'o', 'Tom was playing the drums. What = the drums.'],
+    ['Who washed Dad’s car?', 's', 'Tristan washed Dad’s car. Who = Tristan.'],
+    ['What did Tim weed?', 'o', 'Tim weeded the garden. What = the garden.'],
+    ['Who did Henry talk to?', 'o', 'Henry talked to someone. Who = that person.'],
+    ['What made that sound?', 's', 'Something made that sound. What = the thing that did it.'],
+    ['Who helped Jake?', 's', 'The triplets helped Jake. Who = the triplets.'],
+    ['Who did the triplets help?', 'o', 'The triplets helped Jake. Who = Jake.'],
+    ['What did Jake write in the footprints?', 'o', 'Jake wrote his lines. What = his lines.'],
+    ['Who wrote this book?', 's', 'P. S. Mason wrote it. Who = P. S. Mason.'],
+    ['Who does Kimiko teach?', 'o', 'Kimiko teaches children. Who = the children.'],
+    ['Who lives in Tokyo?', 's', 'Kimiko lives in Tokyo. Who = Kimiko.'],
+    ['What is Max eating?', 'o', 'Max is eating popcorn. What = the popcorn.'],
+    ['What’s sleeping on the chair?', 's', 'The cat is sleeping. What = the cat.'],
+    ['Who took off their shoes?', 's', 'Max took off his shoes. Who = Max.'],
+    ['What did Max turn on?', 'o', 'Max turned on the TV. What = the TV.'],
+    ['Who called Fred?', 's', 'George called Fred. Who = George.'],
+    ['Who did George call?', 'o', 'George called Fred. Who = Fred.'],
+    ['What damaged the house?', 's', 'The earthquake damaged it. What = the earthquake.'],
+    ['What did Mike eat?', 'o', 'Mike ate the chocolates. What = the chocolates.'],
+    ['Who made the costumes?', 's', 'Someone made the costumes. Who = the maker.'],
+    ['What did the actors wear?', 'o', 'The actors wore costumes. What = the costumes.'],
+    ['Who did the audience clap for?', 'o', 'The audience clapped for the actors. Who = the actors.'],
+    ['What scared the audience?', 's', 'Something scared the audience. What = the scary thing.'],
+    ['Who is wearing makeup?', 's', 'The actress is wearing makeup. Who = the actress.'],
+    ['What does the puppeteer use?', 'o', 'The puppeteer uses puppets. What = the puppets.']
+  ],
+  ask: [
+    ['[The raccoon] stole the chocolates.', 'Who stole the chocolates?', 's'],
+    ['The raccoon stole [the chocolates].', 'What did the raccoon steal?', 'o'],
+    ['[Henry] solved the crime.', 'Who solved the crime?', 's'],
+    ['Henry solved [the crime].', 'What did Henry solve?', 'o'],
+    ['Tom was playing [the drums].', 'What was Tom playing?', 'o'],
+    ['[Tristan] washed Dad’s car.', 'Who washed Dad’s car?', 's'],
+    ['Tristan washed [Dad’s car].', 'What did Tristan wash?', 'o'],
+    ['[Tim] weeded the garden.', 'Who weeded the garden?', 's'],
+    ['Henry saw [some footprints].', 'What did Henry see?', 'o'],
+    ['[The director] called the actors.', 'Who called the actors?', 's'],
+    ['The director called [the actors].', 'Who did the director call?', 'o'],
+    ['[The actors] wore costumes.', 'Who wore costumes?', 's'],
+    ['The audience watched [a comedy].', 'What did the audience watch?', 'o'],
+    ['[The fireworks] lit up the sky.', 'What lit up the sky?', 's'],
+    ['The puppeteer made [a dragon puppet].', 'What did the puppeteer make?', 'o'],
+    ['Maisie is holding [a tennis racket].', 'What is Maisie holding?', 'o'],
+    ['[The cat] is sleeping on the chair.', 'What is sleeping on the chair?', 's'],
+    ['Kimiko teaches [eight-year-old children].', 'Who does Kimiko teach?', 'o'],
+    ['[P. S. Mason] wrote the book.', 'Who wrote the book?', 's'],
+    ['Jake thanked [the triplets].', 'Who did Jake thank?', 'o'],
+    ['[A loud noise] woke up the baby.', 'What woke up the baby?', 's'],
+    ['My mom bought [new shoes] for me.', 'What did my mom buy for me?', 'o']
+  ],
+  fix: [
+    ['Who did steal the chocolates?', 'Who stole the chocolates?', 'Subject question: no did.'],
+    ['What did the raccoon stole?', 'What did the raccoon steal?', 'After did, use the base verb.'],
+    ['What Tom played?', 'What did Tom play?', 'Object question: add did.'],
+    ['Who did Henry talked to?', 'Who did Henry talk to?', 'After did, use the base verb.'],
+    ['Who did solve the crime?', 'Who solved the crime?', 'Subject question: no did.'],
+    ['What did Max ate?', 'What did Max eat?', 'After did, use the base verb.'],
+    ['Who Jake thanked?', 'Who did Jake thank?', 'Object question: add did.'],
+    ['What did make that sound?', 'What made that sound?', 'Subject question: no did.'],
+    ['Who does Kimiko teaches?', 'Who does Kimiko teach?', 'After does, use the base verb.'],
+    ['Who did call Fred?', 'Who called Fred?', 'Subject question: no did.'],
+    ['What Max is eating?', 'What is Max eating?', 'The helper verb is goes before Max.'],
+    ['What did the earthquake damaged?', 'What did the earthquake damage?', 'After did, use the base verb.'],
+    ['Who did write this book?', 'Who wrote this book?', 'Subject question: no did.'],
+    ['What is eating Max?', 'What is Max eating?', 'The popcorn isn’t eating Max! Max is eating the popcorn.'],
+    ['Who did Susie talked to?', 'Who did Susie talk to?', 'After did, use the base verb.'],
+    ['What did happen to you?', 'What happened to you?', 'Subject question: no did.']
+  ],
+  build: [
+    { st: '[The raccoon] stole the chocolates.', tiles: [['Who', 'q'], ['stole', 'v'], ['the chocolates', 'o'], ['did', 'x'], ['steal', 'v']], ans: 'Who stole the chocolates?' },
+    { st: 'The raccoon stole [the chocolates].', tiles: [['What', 'q'], ['did', 'x'], ['the raccoon', 's'], ['steal', 'v'], ['stole', 'v']], ans: 'What did the raccoon steal?' },
+    { st: 'Henry talked to [Mrs. Gardener].', tiles: [['Who', 'q'], ['did', 'x'], ['Henry', 's'], ['talk', 'v'], ['to', 'p'], ['talked', 'v']], ans: 'Who did Henry talk to?' },
+    { st: '[Henry] saw the footprints.', tiles: [['Who', 'q'], ['saw', 'v'], ['the footprints', 'o'], ['did', 'x'], ['see', 'v']], ans: 'Who saw the footprints?' },
+    { st: 'Max is eating [popcorn].', tiles: [['What', 'q'], ['is', 'x'], ['Max', 's'], ['eating', 'v']], ans: 'What is Max eating?' },
+    { st: '[Maisie] is wearing shoes.', tiles: [['Who', 'q'], ['is', 'x'], ['wearing', 'v'], ['shoes', 'o']], ans: 'Who is wearing shoes?' },
+    { st: 'Kimiko teaches [children].', tiles: [['Who', 'q'], ['does', 'x'], ['Kimiko', 's'], ['teach', 'v'], ['teaches', 'v']], ans: 'Who does Kimiko teach?' },
+    { st: '[The earthquake] damaged the house.', tiles: [['What', 'q'], ['damaged', 'v'], ['the house', 'o'], ['did', 'x'], ['damage', 'v']], ans: 'What damaged the house?' },
+    { st: 'Jake wrote [his lines] in the footprints.', tiles: [['What', 'q'], ['did', 'x'], ['Jake', 's'], ['write', 'v'], ['in the footprints', 'p'], ['wrote', 'v']], ans: 'What did Jake write in the footprints?' },
+    { st: '[Matt] finished Michael’s sentences.', tiles: [['Who', 'q'], ['finished', 'v'], ['Michael’s sentences', 'o'], ['finish', 'v']], ans: 'Who finished Michael’s sentences?' },
+    { st: 'George called [Fred].', tiles: [['Who', 'q'], ['did', 'x'], ['George', 's'], ['call', 'v'], ['called', 'v']], ans: 'Who did George call?' },
+    { st: '[The audience] clapped for the actors.', tiles: [['Who', 'q'], ['clapped', 'v'], ['for the actors', 'p'], ['did', 'x'], ['clap', 'v']], ans: 'Who clapped for the actors?' },
+    { st: 'Max turned on [the TV].', tiles: [['What', 'q'], ['did', 'x'], ['Max', 's'], ['turn on', 'v'], ['turned on', 'v']], ans: 'What did Max turn on?' },
+    { st: 'Sally is talking to [Rachel].', tiles: [['Who', 'q'], ['is', 'x'], ['Sally', 's'], ['talking', 'v'], ['to', 'p']], ans: 'Who is Sally talking to?' },
+    { st: '[A loud noise] scared the cat.', tiles: [['What', 'q'], ['scared', 'v'], ['the cat', 'o'], ['did', 'x'], ['scare', 'v']], ans: 'What scared the cat?' },
+    { st: 'Tom was playing [the drums].', tiles: [['What', 'q'], ['was', 'x'], ['Tom', 's'], ['playing', 'v']], ans: 'What was Tom playing?' }
+  ],
+  story: [
+    ['What did the prince find on the stairs?', 'A glass slipper', 'Cinderella', 'o'],
+    ['Who kissed the frog?', 'The princess', 'The Frog Prince', 's'],
+    ['What did Aladdin rub?', 'A magic lamp', 'Aladdin', 'o'],
+    ['Who slept for a hundred years?', 'Sleeping Beauty', 'Sleeping Beauty', 's'],
+    ['What did Hansel and Gretel find in the forest?', 'A gingerbread house', 'Hansel and Gretel', 'o'],
+    ['Who let down her long hair?', 'Rapunzel', 'Rapunzel', 's'],
+    ['What grew when Pinocchio told a lie?', 'His nose', 'Pinocchio', 's'],
+    ['Who did the three bears find in the bed?', 'Goldilocks', 'Goldilocks and the Three Bears', 'o'],
+    ['Who sold a cow for some magic beans?', 'Jack', 'Jack and the Beanstalk', 's'],
+    ['What did the wolf blow down?', 'The houses of straw and sticks', 'The Three Little Pigs', 'o'],
+    ['What did the Gingerbread Man shout?', '“Run, run, as fast as you can!”', 'The Gingerbread Man', 'o'],
+    ['Who climbed up Rapunzel’s hair?', 'The prince', 'Rapunzel', 's'],
+    ['Who lost a glass slipper?', 'Cinderella', 'Cinderella', 's']
+  ]
+};
+
+const savedSet = store.get('cpp5-4b-game', {});
+const G = {
+  phase: 'setup',
+  n: [2, 3, 4].includes(savedSet.n) ? savedSet.n : 2,
+  len: ['short', 'normal', 'long'].includes(savedSet.len) ? savedSet.len : 'normal',
+  timer: [0, 30, 60].includes(savedSet.timer) ? savedSet.timer : 0,
+  names: TEAM_DEF.map((t, i) => (Array.isArray(savedSet.names) && typeof savedSet.names[i] === 'string' && savedSet.names[i].trim()) ? savedSet.names[i].slice(0, 16) : t.name),
+  pos: [], racc: 0, end: 0, turn: 0, round: 1, freeze: false, turns: 0,
+  stage: 'draw', card: null, pools: {}, hist: [], winner: -1
+};
+const saveSet = () => store.set('cpp5-4b-game', { n: G.n, len: G.len, timer: G.timer, names: G.names });
+const OFF = [[-12, -9], [12, -9], [-12, 13], [12, 13]];
+const panel = $('#g-panel'), road = $('#bd-road');
+let busy = false;
+let epoch = 0;
+let geo = { end: -1, pts: [] };
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const badge = t => `<span class="badge" style="background:${TEAM_DEF[t].col}"><svg aria-hidden="true"><use href="#${TEAM_DEF[t].ic}"/></svg></span>`;
+const hl = s => esc(s).replace(/\[(.+?)\]/g, '<mark>$1</mark>');
+const soTag = t => `<span class="tag ${t}">${t === 's' ? 'subject question' : 'object question'}</span>`;
+
+/* board */
+function pts() {
+  if (geo.end !== G.end) {
+    const L = road.getTotalLength();
+    geo = { end: G.end, pts: Array.from({ length: G.end + 1 }, (_, i) => road.getPointAtLength(L * i / G.end)) };
+    drawSpaces();
+  }
+  return geo.pts;
+}
+function drawSpaces() {
+  const P = geo.pts, last = P.length - 1, f = n => n.toFixed(1);
+  $('#bd-spaces').innerHTML = P.map((p, i) => i === 0
+    ? `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="19" fill="#ffd76a" stroke="#1d1548" stroke-width="4"/>`
+    : i === last
+      ? `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="21" fill="#5fd38d" stroke="#0f3d2c" stroke-width="4"/><path d="M${f(p.x - 8)} ${f(p.y + 7)}l8-17 8 17z" fill="#0f4a45"/>`
+      : `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="12" fill="#2a2160" stroke="#a79cf7" stroke-width="3"/>`).join('');
+  $('#bd-prints').innerHTML = P.slice(0, -1).map((p, i) => {
+    const q = P[i + 1], a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
+    return `<use href="#t-foot" class="paw" x="-7" y="-7" width="14" height="14" transform="translate(${f((p.x + q.x) / 2)} ${f((p.y + q.y) / 2)}) rotate(${a.toFixed(0)})"/>`;
+  }).join('');
+}
+function createTokens() {
+  const tk = $('#bd-tokens');
+  tk.classList.add('notrans');
+  tk.innerHTML = `<g class="racc"><g class="tk-in"><use href="#raccoon" x="-36" y="-68" width="72" height="72"/></g></g>` +
+    Array.from({ length: G.n }, (_, t) => `<g class="token" data-t="${t}"><g class="tk-in"><circle r="15" fill="${TEAM_DEF[t].col}" stroke="#140c33" stroke-width="3"/><use class="tic" href="#${TEAM_DEF[t].ic}" x="-10" y="-10" width="20" height="20"/></g></g>`).join('');
+  placeTokens();
+  void tk.getBoundingClientRect();
+  tk.classList.remove('notrans');
+}
+function placeTokens() {
+  const P = pts(), at = i => P[Math.max(0, Math.min(i || 0, P.length - 1))];
+  const r = $('#bd-tokens .racc'), rp = at(G.racc);
+  if (r) r.style.transform = `translate(${rp.x.toFixed(1)}px,${rp.y.toFixed(1)}px)`;
+  $$('#bd-tokens .token').forEach(el => {
+    const t = +el.dataset.t, p = at(G.pos[t]), o = OFF[t];
+    el.style.transform = `translate(${(p.x + o[0]).toFixed(1)}px,${(p.y + o[1]).toFixed(1)}px)`;
+    el.classList.toggle('now', G.phase === 'play' && t === G.turn);
+  });
+}
+function hopFx(sel) { const el = $(sel); if (!el) return; el.classList.remove('hop'); void el.getBoundingClientRect(); el.classList.add('hop'); }
+
+/* rendering */
+function renderTeams() {
+  $('#g-teams').innerHTML = Array.from({ length: G.n }, (_, t) => {
+    const gap = G.racc - (G.pos[t] || 0);
+    const st = G.phase === 'setup' ? '' : gap <= 0 ? 'caught it!' : `${plural(gap, 'step')} behind`;
+    return `<span class="tchip${G.phase === 'play' && t === G.turn ? ' now' : ''}">${badge(t)}<span>${esc(G.names[t])}</span>${st ? `<span class="st">${st}</span>` : ''}</span>`;
+  }).join('');
+}
+function renderStat() {
+  const [h, e] = SETTINGS[G.n][G.len];
+  $('#g-stat').innerHTML = G.phase === 'setup'
+    ? `The raccoon starts <b>${plural(h, 'step')}</b> ahead. The forest is <b>${plural(e, 'step')}</b> further on.`
+    : `Round <b>${G.round}</b>. The raccoon is <b>${plural(Math.max(0, G.end - G.racc), 'step')}</b> from the forest.${G.freeze ? ' It’s eating a chocolate.' : ''}`;
+}
+function seg(g, opts, curV, label) {
+  return `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, l]) => `<button data-g="${g}" data-v="${v}" aria-pressed="${String(v) === String(curV)}">${l}</button>`).join('')}</div>`;
+}
+function setupHTML() {
+  return `<div class="setupx">
+    <p class="turn">Set up the chase</p>
+    <div class="opt-row"><span class="lab">Teams</span>${seg('n', [[2, '2'], [3, '3'], [4, '4']], G.n, 'Number of teams')}</div>
+    <div class="teamset">${Array.from({ length: G.n }, (_, i) => `<label>${badge(i)}<input data-name="${i}" value="${esc(G.names[i])}" maxlength="16" aria-label="Team ${i + 1} name"></label>`).join('')}</div>
+    <div class="opt-row"><span class="lab">Game</span>${seg('len', [['short', 'Short'], ['normal', 'Normal'], ['long', 'Long']], G.len, 'Game length')}</div>
+    <div class="opt-row"><span class="lab">Timer</span>${seg('timer', [[0, 'Off'], [30, '30 s'], [60, '60 s']], G.timer, 'Answer timer')}</div>
+    <div class="rules">
+      <p><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Teams take turns. Draw a card and answer it together.</p>
+      <p><svg class="ic" aria-hidden="true"><use href="#t-foot"/></svg>Right answers move your detective along the road.</p>
+      <p><svg class="ic" aria-hidden="true"><use href="#t-mag"/></svg>After each round the raccoon runs. Catch it before it reaches the forest!</p>
+    </div>
+    <button class="btn gold big" data-g="start" data-focus><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Start the chase</button>
+  </div>`;
+}
+function cardHTML() {
+  const c = G.card;
+  if (c.ev) {
+    const E = EVENTS.find(x => x.k === c.ev);
+    return `<div class="cardx event flipin"><div class="ctype"><span>Surprise card</span></div>
+      <p class="cprompt">${E.title}</p><p class="feedback">${E.text}</p>
+      ${c.applied ? '' : '<div class="row"><button class="btn gold big" data-g="ev" data-focus>OK</button></div>'}</div>`;
+  }
+  const T = TYPES[c.type], d = DATA[c.type][c.i];
+  let prompt = '', act = '';
+  if (c.type === 'so') {
+    prompt = esc(d[0]);
+    act = `<button class="btn sbtn big" data-g="so" data-v="s" data-focus>Subject question</button><button class="btn obtn big" data-g="so" data-v="o">Object question</button>`;
+  } else if (c.type === 'build') {
+    prompt = `<span class="ctx">Build a question about the highlighted words.</span>${hl(d.st)}`;
+  } else {
+    if (c.type === 'ask') prompt = `<span class="ctx">Ask a question about the highlighted words.</span>${hl(d[0])}`;
+    if (c.type === 'fix') prompt = `<span class="ctx">This question has a mistake. Say it correctly.</span><span class="wrongq">${esc(d[0])}</span>`;
+    if (c.type === 'story') prompt = `<span class="ctx">Which story is it? Answer the question.</span>${esc(d[0])}`;
+    act = `<button class="btn ok-b" data-g="judge" data-v="1" data-focus><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Right</button><button class="btn no-b" data-g="judge" data-v="0"><svg class="ic" aria-hidden="true"><use href="#i-cross"/></svg>Wrong</button><button class="btn" data-g="peek"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Show answer</button>`;
+  }
+  return `<div class="cardx flipin${c.done ? ' answered' : ''}">
+    <div class="ctype"><span>${T.label}</span><span class="steps">+${T.steps} steps</span></div>
+    ${G.timer && !c.done ? '<div class="tbar"><i></i></div><span class="tlab"></span>' : ''}
+    <p class="cprompt">${prompt}</p>
+    ${c.type === 'build' ? `<div class="built" id="gc-built" aria-label="Your question"></div><div class="tiles" id="gc-tiles"></div>${c.done ? '' : '<div class="row"><button class="btn gold" data-g="check"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Check</button><button class="btn" data-g="clear"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>Clear</button></div>'}` : ''}
+    ${c.done || !act ? '' : `<div class="row">${act}</div>`}
+    <div id="gc-model">${modelHTML()}</div>
+    ${feedbackHTML()}
+  </div>`;
+}
+function modelHTML() {
+  const c = G.card; if (!c || c.ev) return '';
+  const d = DATA[c.type][c.i];
+  if (!(c.peek || c.done) || c.type === 'so' || c.type === 'build') return '';
+  if (c.type === 'ask') return `<p class="model"><b>${esc(d[1])}</b> ${soTag(d[2])}</p>`;
+  if (c.type === 'fix') return `<p class="model"><b>${esc(d[1])}</b> ${esc(d[2])}</p>`;
+  return `<p class="model"><b>${esc(d[1])}</b> <span class="muted">${esc(d[2])}</span> ${soTag(d[3])}</p>`;
+}
+function feedbackHTML() {
+  const c = G.card; if (!c || !c.done) return '';
+  const d = DATA[c.type][c.i], steps = TYPES[c.type].steps;
+  let extra = '';
+  if (c.type === 'so') extra = `${soTag(d[1])} ${esc(d[2])}`;
+  if (c.type === 'build') extra = c.result ? `${esc(d.ans)}` : `The question is: <b>${esc(d.ans)}</b>`;
+  return `<div class="feedback ${c.result ? 'good' : 'bad'}"><span class="big">${c.result ? `Right! +${steps} steps` : 'Not this time'}</span>${extra}</div>`;
+}
+function tilesRender() {
+  const c = G.card, d = DATA.build[c.i];
+  const tile = (k, g) => `<button class="tile r-${d.tiles[k][1]}" data-g="${g}" data-v="${k}"${c.done ? ' disabled' : ''}>${esc(d.tiles[k][0])}</button>`;
+  $('#gc-built').innerHTML = c.built.map(k => tile(k, 'untile')).join('') + (c.built.length ? '<span class="qmark">?</span>' : '<span class="hint">Tap the words in order.</span>');
+  $('#gc-tiles').innerHTML = c.order.filter(k => !c.built.includes(k)).map(k => tile(k, 'tile')).join('');
+}
+function stealHTML() {
+  return `<div class="steal"><span>Steal! Another team can say it for +1 step.</span>${Array.from({ length: G.n }, (_, t) => t === G.turn ? '' : `<button class="btn" data-g="steal" data-v="${t}">${badge(t)}${esc(G.names[t])}</button>`).join('')}<button class="btn" data-g="steal" data-v="-1">No steal</button></div>`;
+}
+function renderPanel() {
+  const had = panel.contains(document.activeElement);
+  if (G.phase === 'setup') panel.innerHTML = setupHTML();
+  else {
+    const t = G.turn;
+    let body = `<p class="turn">${badge(t)}<span>${esc(G.names[t])}, it’s your turn!</span></p>`;
+    if (G.stage === 'draw' || !G.card) {
+      body += `<div class="drawbox"><div class="deckpile" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 200 200"><use href="#raccoon"/></svg></i></div>
+        <p>Round ${G.round}. Draw a card and answer it together.</p>
+        <button class="btn gold big" data-g="draw" data-focus>Draw a card</button></div>`;
+    } else {
+      body += cardHTML();
+      if (G.stage === 'steal') body += stealHTML();
+      if (G.stage === 'done') body += `<div class="row"><button class="btn gold big" data-g="next" data-focus>${G.turn === G.n - 1 ? 'Next round' : 'Next team'}<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>`;
+    }
+    body += `<div class="gtools">
+      <button class="btn" data-g="undo"${G.hist.length && !busy ? '' : ' disabled'}><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg>Undo turn</button>
+      <button class="btn" data-g="skip"${G.stage === 'card' && G.card && !G.card.ev ? '' : ' disabled'}><svg class="ic" aria-hidden="true"><use href="#i-skip"/></svg>Skip card</button>
+      <button class="btn" data-g="restart"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg><span>New game</span></button></div>`;
+    panel.innerHTML = body;
+    if (G.card && G.card.type === 'build' && !G.card.ev) tilesRender();
+  }
+  if (had && slides[cur] && slides[cur].id === 'game') { const f = panel.querySelector('[data-focus]') || panel.querySelector('button:not([disabled])'); if (f) f.focus({ preventScroll: true }); }
+}
+function renderAll() { renderTeams(); placeTokens(); renderStat(); renderPanel(); }
+
+/* game flow */
+function applySettings() {
+  const [h, e] = SETTINGS[G.n][G.len];
+  G.pos = Array(G.n).fill(0); G.racc = h; G.end = h + e;
+  createTokens();
+}
+function newGame() {
+  epoch++; busy = false; stopTimer();
+  applySettings();
+  Object.assign(G, { phase: 'play', turn: 0, round: 1, freeze: false, turns: 0, stage: 'draw', card: null, pools: {}, hist: [], winner: -1 });
+  hideOver(); renderAll(); play('draw');
+}
+function toSetup() { epoch++; busy = false; stopTimer(); Object.assign(G, { phase: 'setup', card: null, stage: 'draw', hist: [] }); hideOver(); applySettings(); renderAll(); }
+function nextItem(type) {
+  if (!G.pools[type] || !G.pools[type].length) G.pools[type] = shuffle(DATA[type].map((_, i) => i));
+  return G.pools[type].pop();
+}
+function pickType() { const x = Math.random(); let acc = 0; for (const [t, w] of WEIGHTS) { acc += w; if (x <= acc) return t; } return 'so'; }
+function makeCard(type) {
+  const c = { type, i: nextItem(type), done: false, result: null, peek: false };
+  if (type === 'build') {
+    const d = DATA.build[c.i]; let o, n = 0;
+    do { o = shuffle(d.tiles.map((_, k) => k)); n++; } while (n < 20 && o.map(k => d.tiles[k][0]).join(' ') + '?' === d.ans);
+    c.order = o; c.built = [];
+  }
+  return c;
+}
+const snap = () => JSON.stringify({ pos: G.pos, racc: G.racc, turn: G.turn, round: G.round, freeze: G.freeze, turns: G.turns, pools: G.pools });
+function draw() {
+  G.hist.push(snap()); if (G.hist.length > 40) G.hist.shift();
+  G.card = (G.round > 1 && Math.random() < .12) ? { ev: EVENTS[Math.floor(Math.random() * EVENTS.length)].k } : makeCard(pickType());
+  G.stage = 'card'; renderPanel(); startTimer(); play('draw');
+}
+async function resolve(ok) {
+  const c = G.card; if (!c || c.done) return;
+  c.done = true; c.result = ok; stopTimer();
+  G.stage = 'judged'; renderPanel(); play(ok ? 'ok' : 'bad');
+  if (ok) { await moveTeam(G.turn, TYPES[c.type].steps); if (G.phase !== 'play') return; G.stage = 'done'; }
+  else G.stage = TYPES[c.type].steal && G.n > 1 ? 'steal' : 'done';
+  renderPanel();
+}
+async function moveTeam(t, k) {
+  busy = true;
+  const ep = epoch, dir = Math.sign(k);
+  for (let s = 0; s < Math.abs(k); s++) {
+    const np = G.pos[t] + dir; if (np < 0 || np > G.end) break;
+    G.pos[t] = np; placeTokens(); hopFx(`#bd-tokens .token[data-t="${t}"]`); play('hop');
+    await sleep(320);
+    if (ep !== epoch) return;
+    if (G.pos[t] >= G.racc) { busy = false; win(t); return; }
+  }
+  busy = false; renderTeams(); renderStat();
+}
+async function raccRun(k) {
+  busy = true;
+  const ep = epoch;
+  for (let s = 0; s < k; s++) { G.racc = Math.min(G.racc + 1, G.end); placeTokens(); hopFx('#bd-tokens .racc'); play('sneak'); await sleep(450); if (ep !== epoch) return true; }
+  busy = false; renderTeams(); renderStat();
+  if (G.racc >= G.end) { escape(); return true; }
+  return false;
+}
+async function applyEvent() {
+  const c = G.card; if (c.applied) return;
+  c.applied = true; renderPanel();
+  if (c.ev === 'lucky') await moveTeam(G.turn, 2);
+  else if (c.ev === 'slip') { await moveTeam(G.turn, -1); play('bad'); }
+  else if (c.ev === 'sneak') { if (await raccRun(1)) return; }
+  else { G.freeze = true; renderStat(); play('pop'); }
+  if (G.phase !== 'play') return;
+  G.stage = 'done'; renderPanel();
+}
+async function endTurn() {
+  G.turns++; G.card = null; G.stage = 'draw';
+  G.turn = (G.turn + 1) % G.n;
+  if (G.turn === 0) {
+    G.round++;
+    if (G.freeze) { G.freeze = false; toast('The raccoon is still eating. It didn’t run this round!'); }
+    else { renderAll(); toast('The raccoon runs!'); if (await raccRun(1)) return; }
+  }
+  renderAll();
+}
+function undo() {
+  if (!G.hist.length) return;
+  stopTimer();
+  Object.assign(G, JSON.parse(G.hist.pop()), { card: null, stage: 'draw' });
+  renderAll(); toast('Last turn undone.'); play('pop');
+}
+let tRaf = 0;
+function startTimer() {
+  stopTimer();
+  const bar = panel.querySelector('.tbar i'); if (!G.timer || !bar) return;
+  const t0 = performance.now(), total = G.timer * 1000;
+  const step = now => {
+    const f = Math.max(0, 1 - (now - t0) / total);
+    bar.style.transform = `scaleX(${f.toFixed(4)})`;
+    if (f <= 0) { tRaf = 0; play('buzz'); const lab = panel.querySelector('.tlab'); if (lab) lab.textContent = 'Time’s up! Answer now.'; return; }
+    tRaf = requestAnimationFrame(step);
+  };
+  tRaf = requestAnimationFrame(step);
+}
+function stopTimer() { if (tRaf) cancelAnimationFrame(tRaf); tRaf = 0; }
+
+/* overlays */
+function showOver(html, party) {
+  const o = $('#g-over');
+  o.innerHTML = `<div class="box">${html}</div>${party ? '<canvas class="confetti" aria-hidden="true"></canvas>' : ''}`;
+  o.hidden = false; hideToast();
+  const b = o.querySelector('button'); if (b && slides[cur] && slides[cur].id === 'game') b.focus({ preventScroll: true });
+  if (party && !reduce) confetti(o.querySelector('canvas'));
+}
+function hideOver() { const o = $('#g-over'); o.hidden = true; o.innerHTML = ''; }
+function win(t) {
+  G.phase = 'over'; G.winner = t; stopTimer(); renderTeams(); renderStat();
+  panel.innerHTML = '';
+  showOver(`<span class="sign">Case closed!</span><svg class="big" viewBox="0 0 200 200" aria-hidden="true"><use href="#raccoon"/></svg>
+    <h3>${esc(G.names[t])} caught the masked bandit!</h3><p>Great detective work, everyone. The chase took ${plural(G.turns + 1, 'turn')}.</p>
+    <div class="row"><button class="btn gold big" data-g="again">Play again</button><button class="btn big" data-g="setup">Change teams</button></div>`, true);
+  play('win');
+}
+function escape() {
+  G.phase = 'over'; G.winner = -1; stopTimer(); renderTeams(); renderStat();
+  panel.innerHTML = '';
+  showOver(`<span class="sign">Oh no!</span><svg class="big" viewBox="0 0 200 200" aria-hidden="true"><use href="#raccoon"/></svg>
+    <h3>The bandit got away!</h3><p>The raccoon ran into the forest with the chocolates. Try again?</p>
+    <div class="row"><button class="btn gold big" data-g="again">Try again</button><button class="btn big" data-g="setup">Change teams</button></div>`, false);
+  play('lose');
+}
+function confetti(cv) {
+  const dpr = window.devicePixelRatio || 1, ctx = cv.getContext('2d');
+  const W = cv.width = cv.clientWidth * dpr, H = cv.height = cv.clientHeight * dpr;
+  const cols = ['#ffc23d', '#ff6fae', '#5fd0f5', '#8fd36a', '#b9a6ff', '#ff9f43'];
+  const ps = Array.from({ length: 150 }, () => ({ x: Math.random() * W, y: -Math.random() * H * .6, vx: (Math.random() - .5) * 4 * dpr, vy: (2 + Math.random() * 4) * dpr, s: (7 + Math.random() * 8) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  const step = now => {
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .04 * dpr; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); });
+    if (now - t0 < 4500 && cv.isConnected) requestAnimationFrame(step); else ctx.clearRect(0, 0, W, H);
+  };
+  requestAnimationFrame(step);
+}
+
+/* input */
+let armT = 0;
+$('#g').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b || b.disabled) return;
+  const g = b.dataset.g, v = b.dataset.v;
+  if (busy && g !== 'restart') return;
+  if (g === 'n') { G.n = +v; saveSet(); applySettings(); renderAll(); play('pop'); }
+  else if (g === 'len') { G.len = v; saveSet(); applySettings(); renderAll(); play('pop'); }
+  else if (g === 'timer') { G.timer = +v; saveSet(); renderPanel(); play('pop'); }
+  else if (g === 'start' || g === 'again') newGame();
+  else if (g === 'setup') toSetup();
+  else if (g === 'draw' && G.stage === 'draw') draw();
+  else if (g === 'so' && G.stage === 'card') resolve(v === DATA.so[G.card.i][1]);
+  else if (g === 'judge' && G.stage === 'card') resolve(v === '1');
+  else if (g === 'peek') { G.card.peek = true; $('#gc-model').innerHTML = modelHTML(); play('pop'); }
+  else if (g === 'tile') { G.card.built.push(+v); tilesRender(); play('pop'); }
+  else if (g === 'untile') { G.card.built = G.card.built.filter(k => k !== +v); tilesRender(); }
+  else if (g === 'clear') { G.card.built = []; tilesRender(); }
+  else if (g === 'check') {
+    if (!G.card.built.length) { toast('Tap the words to build the question first.'); return; }
+    const d = DATA.build[G.card.i];
+    resolve(G.card.built.map(k => d.tiles[k][0]).join(' ') + '?' === d.ans);
+  }
+  else if (g === 'steal' && G.stage === 'steal') {
+    const t = +v; G.card.peek = true;
+    if (t >= 0) {
+      G.stage = 'stealing'; renderPanel(); play('ok');
+      moveTeam(t, 1).then(() => { if (G.phase === 'play' && G.stage === 'stealing') { G.stage = 'done'; renderPanel(); } });
+    } else { G.stage = 'done'; renderPanel(); }
+  }
+  else if (g === 'ev') applyEvent();
+  else if (g === 'next' && G.stage === 'done') endTurn();
+  else if (g === 'undo') undo();
+  else if (g === 'skip' && G.stage === 'card') { G.card = makeCard(pickType()); renderPanel(); startTimer(); play('draw'); }
+  else if (g === 'restart') {
+    if (!armT) { b.lastElementChild.textContent = 'Tap again to restart'; armT = setTimeout(() => { armT = 0; if (b.isConnected) b.lastElementChild.textContent = 'New game'; }, 3000); return; }
+    clearTimeout(armT); armT = 0; busy = false; toSetup();
+  }
+});
+$('#g').addEventListener('input', e => {
+  const inp = e.target.closest('input[data-name]'); if (!inp) return;
+  const i = +inp.dataset.name;
+  G.names[i] = inp.value.trim().slice(0, 16) || TEAM_DEF[i].name;
+  saveSet(); renderTeams();
+});
+
+function initGame(s) {
+  if (s && s.phase && SETTINGS[s.n] && Array.isArray(s.pos)) {
+    Object.assign(G, s);
+    if (G.stage === 'judged' || G.stage === 'stealing') G.stage = 'done';
+    if (G.phase === 'over') G.phase = 'setup';
+    busy = false;
+    geo.end = -1; createTokens();
+    if (G.phase === 'setup') applySettings();
+  } else applySettings();
+  renderAll();
+}
+
+/* ---------- boot ---------- */
+function start(data) {
+  data = data || {};
+  try { initGame(data.game); } catch (e) { applySettings(); renderAll(); }
+  let k = typeof data.slide === 'number' ? data.slide : slides.findIndex(s => s.id === location.hash.slice(1));
+  if (!(k >= 0 && k < slides.length)) k = 0;
+  setCur(k);
+  deck.scrollTo({ left: k * deck.clientWidth, behavior: 'auto' });
+  document.body.dataset.ready = '1';
+  try { window.claude?.hot?.snapshot?.(() => ({ slide: cur, game: G })); } catch (e) {}
+}
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+
+}
+</script>
+</body>
+</html>
