@@ -34,14 +34,14 @@ scene.add( sun );
 
 const composer = new EffectComposer( renderer );
 composer.addPass( new RenderPass( scene, camera ) );
-const bloom = new UnrealBloomPass( new THREE.Vector2( 1, 1 ), 0.62, 0.5, 0.62 );
+const bloom = new UnrealBloomPass( new THREE.Vector2( 1, 1 ), 0.4, 0.42, 0.75 );
 composer.addPass( bloom );
 composer.addPass( new OutputPass() );
 
 // ---------------------------------------------------------------- helpers
 const col = ( c, k = 1 ) => new THREE.Color( c ).multiplyScalar( k );
-const glow = ( c, k = 1, o = {} ) => new THREE.MeshBasicMaterial( { color: col( c, k ), toneMapped: false, ...o } );
-const lineMat = ( c, k = 1, opacity = 1 ) => new THREE.LineBasicMaterial( { color: col( c, k ), transparent: opacity < 1, opacity, toneMapped: false, depthWrite: opacity >= 1 } );
+const glow = ( c, k = 1, o = {} ) => new THREE.MeshBasicMaterial( { color: col( c, k * 0.72 ), toneMapped: false, ...o } );
+const lineMat = ( c, k = 1, opacity = 1 ) => new THREE.LineBasicMaterial( { color: col( c, k * 0.8 ), transparent: opacity < 1, opacity, toneMapped: false, depthWrite: opacity >= 1 } );
 const edges = ( geo, c, k = 1.4, op = 1, ang = 20 ) => new THREE.LineSegments( new THREE.EdgesGeometry( geo, ang ), lineMat( c, k, op ) );
 const metal = ( c = '#121b2c', m = 0.85, r = 0.3, o = {} ) => new THREE.MeshStandardMaterial( { color: c, metalness: m, roughness: r, ...o } );
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow( - 2 * t + 2, 3 ) / 2;
@@ -105,7 +105,7 @@ const dotTex = ( () => {
 function beamMat( c, k = 1.5, op = 0.5, up = true ) {
 
 	return new THREE.ShaderMaterial( {
-		uniforms: { uC: { value: col( c, k ) }, uO: { value: op } },
+		uniforms: { uC: { value: col( c, k * 0.75 ) }, uO: { value: op } },
 		vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
 		fragmentShader: `uniform vec3 uC; uniform float uO; varying vec2 vUv; void main(){ float a=${up ? '1.-vUv.y' : 'vUv.y'}; a=pow(a,1.6)*uO; gl_FragColor=vec4(uC*a,a); }`,
 		transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false
@@ -167,7 +167,7 @@ const gridU = { uC: { value: col( COL.cyan, 1 ) }, uCam: { value: new THREE.Vect
 		fragmentShader: `uniform vec3 uC; uniform vec3 uCam; varying vec3 vW;
 			float ln(float x,float w){ float d=abs(fract(x-.5)-.5)/fwidth(x); return 1.-min(d/w,1.); }
 			void main(){ vec2 g=vW.xz/2.; float l=max(ln(g.x,.8),ln(g.y,.8)); vec2 G=vW.xz/10.; float L=max(ln(G.x,1.1),ln(G.y,1.1));
-			float f=exp(-length(vW.xz-uCam.xz)*.04); float a=(l*.12+L*.38)*f; gl_FragColor=vec4(uC*a,a); }`,
+			float f=exp(-length(vW.xz-uCam.xz)*.04); float a=(l*.09+L*.28)*f; gl_FragColor=vec4(uC*a,a); }`,
 		transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false
 	} );
 	const p = new THREE.Mesh( new THREE.PlaneGeometry( 700, 400 ), m );
@@ -213,7 +213,7 @@ const FW = ( () => {
 				pos.set( [ at.x, at.y, at.z ], j * 3 );
 				vel.set( [ d.x, d.y, d.z ], j * 3 );
 				const c = Math.random() < 0.15 ? new THREE.Color( '#ffffff' ) : pc;
-				base.set( [ c.r * 2.4, c.g * 2.4, c.b * 2.4 ], j * 3 );
+				base.set( [ c.r * 1.6, c.g * 1.6, c.b * 1.6 ], j * 3 );
 				life[ j ] = maxL[ j ] = rand( 1.1, 2.1 );
 
 			}
@@ -1045,7 +1045,7 @@ station( 6, [ 3.2, 3.2, 14 ], 'right', s => {
 		h.hinge.rotation.y = damp( h.hinge.rotation.y, doorTarget, 3, dt );
 		h.wifi.forEach( ( w, i ) => { w.material.opacity = 0.25 + 0.75 * Math.max( 0, Math.sin( t * 3 - i * 0.9 ) ); } );
 		shieldU.uT.value = t;
-		shieldU.uO.value = damp( shieldU.uO.value, shieldOn * 0.6, 3, dt );
+		shieldU.uO.value = damp( shieldU.uO.value, shieldOn * 0.42, 3, dt );
 		if ( shieldU.uO.value < 0.01 && ! shieldOn ) shield.visible = false;
 		drr.rotation.y += dt * 0.15;
 		if ( ! dragging && ! busy ) s.spin.rotation.y = damp( s.spin.rotation.y, Math.sin( t * 0.25 ) * 0.35, 1, dt );
@@ -1254,6 +1254,8 @@ addEventListener( 'resize', resize );
 resize();
 
 const clock = new THREE.Clock();
+const tele = $( '#tele' );
+let frameN = 0;
 const look = new THREE.Vector3(), par = new THREE.Vector2();
 function loop() {
 
@@ -1289,6 +1291,7 @@ function loop() {
 	gridU.uCam.value.copy( camera.position );
 	composer.render();
 	placeTags();
+	if ( ( frameN = ( frameN + 1 ) % 6 ) === 0 && tele ) tele.innerHTML = `<em>BLS</em> · NAV ${String( cur + 1 ).padStart( 2, '0' )}/${String( N ).padStart( 2, '0' )}\nX ${camera.position.x.toFixed( 1 ).padStart( 6, '0' )}  Y ${camera.position.y.toFixed( 1 ).padStart( 5, '0' )}  Z ${camera.position.z.toFixed( 1 ).padStart( 5, '0' )}  ${flying ? '<em>IN FLIGHT</em>' : 'LOCKED'}`;
 	requestAnimationFrame( loop );
 
 }
