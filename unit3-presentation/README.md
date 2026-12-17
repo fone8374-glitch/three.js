@@ -13,6 +13,15 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 . Any static host (GitHub Pages, Netlify, school web server) also works. Fonts load from Google Fonts. Everything else is in this folder.
 
+## Single downloadable file
+
+`dist/Unit3-Technology-Presentation.html` is the whole presentation in one file (scripts, styles, 3D models and logo included). Download it and double-click to open it in Chrome, Edge, Firefox or Safari. No server or Internet connection is needed (without Internet it uses system fonts). To rebuild it after editing:
+
+```bash
+npm install esbuild
+node tools/build-single.cjs
+```
+
 ## What's inside
 
 - **20 slides** in a live three.js scene with bloom lighting, a robot that reacts, a delivery drone, a phone and the school logo in 3D. The camera moves to a new view on every slide.
@@ -33,11 +42,12 @@ Keys: `←` `→` change slides • in the game: `1`–`4` / `A`–`D` answer, `
 | `js/game.js` | Robot Quest game logic |
 | `js/sfx.js` | sound effects, music and text-to-speech |
 | `blender/build_models.py` | Blender script that builds `assets/models/*.glb` |
+| `blender/pack_models.py` | packs the GLB files into `assets/models/models.js`, which is what the page loads |
 | `vendor/` | copy of three.js r188 and the add-ons it uses |
 
 ## Rebuild the 3D models in Blender
 
 ```bash
-blender -b -P blender/build_models.py -- assets/models
+blender -b -P blender/build_models.py -- assets/models && python3 blender/pack_models.py
 # or, with the bpy module:  pip install bpy && python blender/build_models.py assets/models
 ```

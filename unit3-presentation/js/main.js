@@ -157,7 +157,13 @@ function burst( pos = new THREE.Vector3( 0, 2, 0 ), n = 120, power = 1 ) {
 // ------------------------------------------------------------------ models
 const loader = new GLTFLoader();
 const models = {};
-const load = ( name ) => new Promise( ( res, rej ) => loader.load( `assets/models/${name}.glb`, ( g ) => res( g.scene ), undefined, rej ) );
+// Models are packed as base64 in models.js (built by blender/pack_models.py) so any static host can serve them.
+const b64 = ( str ) => Uint8Array.from( atob( str ), ( c ) => c.charCodeAt( 0 ) ).buffer;
+let packed = null;
+const load = async ( name ) => {
+	packed = packed || await import( '../assets/models/models.js' );
+	return new Promise( ( res, rej ) => loader.parse( b64( packed[ name ] ), '', ( g ) => res( g.scene ), rej ) );
+};
 
 const robot = { root: null, parts: {}, mood: 'idle', moodUntil: 0, base: 'idle', jump: 0 };
 const eyeColors = { idle: 0x3ad1e6, happy: 0x38f0a8, wave: 0x3ad1e6, talk: 0x3ad1e6, think: 0xffc542, puzzled: 0xffc542, sad: 0xff3b5c };
