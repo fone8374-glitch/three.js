@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Unit 3 – Is Technology Good or Bad? | Grade 4 Revision</title>
+	<link rel="icon" href="assets/logo.jpg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<script type="importmap">
+	{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+	</script>
+</head>
+<body>
+	<canvas id="scene"></canvas>
+
+	<!-- intro gate (needed so the browser allows sound) -->
+	<div id="intro">
+		<div class="intro-card">
+			<img src="assets/logo.jpg" alt="Bilingual Learning School">
+			<p class="kicker">Grade 4 • English • Cambridge Primary Path 4</p>
+			<h1>Unit 3 <span>Revision</span></h1>
+			<h2>Is technology good or bad?</h2>
+			<p id="loadMsg" class="load"><span class="spin"></span> Building the 3D world…</p>
+			<div class="intro-btns">
+				<button id="startBtn" class="cta">▶ Start the presentation</button>
+				<button id="startGameBtn">🤖 Jump to the 100-question game</button>
+			</div>
+			<p class="tip">🔊 Turn your sound on • Use <kbd>←</kbd> <kbd>→</kbd> to move between slides</p>
+		</div>
+	</div>
+
+	<!-- top bar -->
+	<header id="topbar">
+		<img src="assets/logo.jpg" alt="" class="mini-logo">
+		<div class="brand"><b>Unit 3</b> <span>Technology &amp; Robots</span></div>
+		<div class="tools">
+			<button id="btnGame" title="100-question game">🎮 <span>Game</span></button>
+			<button id="btnSfx" title="Sound effects">🔊</button>
+			<button id="btnMusic" title="Music">🎵</button>
+			<button id="btnFull" title="Full screen">⛶</button>
+		</div>
+	</header>
+
+	<!-- slide panel -->
+	<section id="panel">
+		<div class="panel-head"><span id="slideTag"></span><h2 id="slideTitle"></h2></div>
+		<div id="panelInner"></div>
+	</section>
+
+	<!-- navigation -->
+	<nav id="nav">
+		<button id="prev" title="Previous">◀</button>
+		<div class="navmid"><div id="dots"></div><div class="progress"><div id="bar"></div></div><span id="count"></span></div>
+		<button id="next" title="Next">Next ▶</button>
+	</nav>
+
+	<!-- game overlay -->
+	<section id="game"></section>
+
+	<script type="module" src="js/main.js"></script>
+</body>
+</html>
