@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazing Technology</title>
+<meta name="claude:search" content="An interactive 3D slide presentation called Amazing Technology, made for Bilingual Learning Schools. The viewer flies through a dark sci-fi world from slide to slide, with glowing cyan and violet 3D models of a network, a flying school, an invention timeline, a flying car, a traffic radar and a smart home. Buttons and clicks set off animations, like a slideshow combined with a small 3D game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080f;--ink:#eaf6ff;--dim:#8a9bb3;--cy:#2ee6ff;--vi:#8b7bff;--or:#d74915;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--pad:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.c{color:var(--cy)}.v{color:var(--vi)}
+/* HUD */
+#logo{position:fixed;top:var(--pad);left:var(--pad);z-index:5;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 0 0 1px rgba(46,230,255,.35),0 10px 40px rgba(0,0,0,.5),0 0 40px rgba(46,230,255,.15);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;transform-origin:top left;line-height:0}
+#logo img{width:132px;height:auto}
+body.big #logo{transform:scale(1.35)}
+#code{position:fixed;top:calc(var(--pad) + 6px);right:var(--pad);z-index:5;font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+#code b{color:var(--cy);font-weight:500}
+#bar{position:fixed;left:0;bottom:0;height:3px;width:100%;z-index:6;background:rgba(255,255,255,.06)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi));box-shadow:0 0 12px var(--cy);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(8,14,26,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(139,123,255,.25)}
+#nav button{all:unset;cursor:pointer;display:grid;place-items:center;min-width:44px;height:44px;border-radius:999px;color:var(--ink);font:600 15px/1 Inter,sans-serif}
+#nav button:hover{background:rgba(46,230,255,.12)}
+#nav button:focus-visible,.btn:focus-visible,.tag:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+#dots{display:flex;gap:2px}
+#dots button{min-width:22px}
+#dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(234,246,255,.25);transition:.3s}
+#dots button.on::after{background:var(--cy);box-shadow:0 0 10px var(--cy);width:22px;border-radius:6px}
+#count{font:500 12px/1 var(--mono);color:var(--dim);padding:0 8px;letter-spacing:.08em}
+#hint{position:fixed;right:var(--pad);bottom:calc(26px + env(safe-area-inset-bottom));z-index:5;font:500 12px/1.4 var(--mono);color:var(--dim);letter-spacing:.08em;text-align:right;opacity:.8}
+@media(max-width:820px){#hint{display:none}}
+/* slides */
+#slides{position:fixed;inset:0;z-index:3;pointer-events:none}
+.slide{position:absolute;inset:0;padding:calc(var(--pad) + 128px) var(--pad) 96px;visibility:hidden}
+.slide.on{visibility:visible}
+.slide :is(button,a,.tag){pointer-events:auto}
+.r{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),filter .6s;transition-delay:0s}
+.slide.on .r{opacity:1;transform:none;filter:none;transition-delay:calc(var(--d,0)*90ms + 650ms)}
+.copy{max-width:min(560px,44vw)}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cy);margin:0 0 14px}
+.eyebrow.v{color:var(--vi)}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,112px)}
+h2{font-size:clamp(32px,4.6vw,60px)}
+h1 .c,h2 .c{text-shadow:0 0 28px rgba(46,230,255,.55)}
+h2 .v{text-shadow:0 0 28px rgba(139,123,255,.55)}
+.rule{width:72px;height:2px;background:linear-gradient(90deg,var(--cy),#f3c77a);box-shadow:0 0 10px rgba(46,230,255,.6);margin:28px 0 16px;border:0}
+.by{font:500 15px/1 var(--mono);color:var(--dim);margin:0}
+.lead{color:var(--dim);font-size:17px;margin:16px 0 0;max-width:46ch}
+.center{display:grid;justify-items:center;text-align:center}
+.center .copy{max-width:min(900px,92vw)}
+.btns{display:grid;gap:10px;margin-top:30px;max-width:380px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 16px;min-height:56px;padding:12px 18px;border-radius:14px;background:rgba(10,18,32,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(46,230,255,.18);transition:background .25s,box-shadow .25s,transform .25s}
+.btn small{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--cy);text-transform:uppercase;grid-row:span 2;align-self:center;min-width:2.5em}
+.btn span{font-weight:600;font-size:17px}
+.btn em{font-style:normal;color:var(--dim);font-size:13px;grid-column:2}
+.btn:hover{background:rgba(20,36,60,.8);transform:translateX(4px)}
+.btn.on{box-shadow:inset 0 0 0 1px var(--cy),0 0 26px rgba(46,230,255,.25);background:rgba(16,40,60,.85)}
+.btn.vi small{color:var(--vi)}.btn.vi.on{box-shadow:inset 0 0 0 1px var(--vi),0 0 26px rgba(139,123,255,.3)}
+.hand{all:unset;cursor:pointer;margin-top:30px;padding:16px 30px;border-radius:999px;font-weight:800;font-size:18px;color:#03121a;background:var(--cy);box-shadow:0 0 0 6px rgba(46,230,255,.15),0 0 40px rgba(46,230,255,.5);transition:transform .2s}
+.hand:hover{transform:scale(1.05)}.hand:active{transform:scale(.96)}
+.hand:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.tally{margin-top:14px;font:500 13px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.tally b{color:var(--cy);font-size:18px}
+/* labels pinned to 3D objects */
+.tag{position:absolute;left:0;top:0;transform:translate(-9999px,0);white-space:nowrap;text-align:center;cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:6px 10px;border-radius:10px}
+.tag small{display:block;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cy);margin-bottom:6px}
+.tag span{font-weight:600;font-size:clamp(14px,1.5vw,19px)}
+.slide .tag.r{transition-property:opacity,filter}
+.tag.on span{color:var(--cy);text-shadow:0 0 16px rgba(46,230,255,.8)}
+.tag.big span{font-size:clamp(20px,2.4vw,30px)}
+.tag.plain{cursor:default;font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--dim)}
+.tag .pill{display:inline-block;margin-top:8px;font:500 12px/1 var(--mono);letter-spacing:.12em;padding:6px 9px;border-radius:6px;background:rgba(46,230,255,.12);color:var(--cy)}
+.ok{color:#45ffa8!important}.bad{color:#ff5a6e!important}
+.thanks h1{font-size:clamp(56px,11vw,150px)}
+.thanks{align-content:end;padding-bottom:clamp(110px,16vh,190px)}
+.school{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 16px;border-radius:14px;background:#fff;line-height:0}
+.school img{width:150px;height:auto}
+.q{align-content:start}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+  .copy{max-width:100%}
+  .slide{padding-top:calc(var(--pad) + 96px)}
+  #logo img{width:104px}
+  body.big #logo{transform:scale(1.15)}
+  .btns{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:none;margin-top:16px}
+  .btn{min-height:48px;padding:10px 12px}.btn em{display:none}
+  .lead{display:none}
+  .thanks{padding-bottom:110px}
+}
+#vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%)}
+#boot{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);transition:opacity .9s,visibility .9s;font:500 12px/1 var(--mono);letter-spacing:.2em;color:var(--cy)}
+#boot.gone{opacity:0;visibility:hidden}
+#boot div{display:grid;gap:16px;justify-items:center}
+#boot i{display:block;width:180px;height:2px;background:rgba(46,230,255,.15);overflow:hidden}
+#boot i::after{content:"";display:block;height:100%;width:40%;background:var(--cy);animation:ld 1s infinite ease-in-out}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){.r{transition:opacity .3s!important;transform:none!important;filter:none!important}#boot i::after{animation:none}}
+</style>
+</head>
+<body class="big">
+<div id="boot"><div>// BOOTING SYSTEM<i></i></div></div>
+<div id="vig"></div>
+<canvas id="gl" tabindex="0" aria-label="3D scene"></canvas>
+<div id="logo"><img src="__LOGO__" alt="Bilingual Learning Schools"></div>
+<div id="code">// SYSTEM ONLINE</div>
+
+<main id="slides">
+  <section class="slide" data-code="// SYSTEM ONLINE" data-name="title">
+    <div class="copy" style="margin-top:clamp(40px,14vh,160px)">
+      <p class="eyebrow r" style="--d:0">Hello everyone</p>
+      <h1 class="r" style="--d:1">Amazing<br><span class="c">Technology</span></h1>
+      <hr class="rule r" style="--d:2">
+      <p class="by r" style="--d:3">by Daniel</p>
+    </div>
+  </section>
+
+  <section class="slide center q" data-code="00 / <b>Quick question</b>" data-name="question">
+    <div class="copy">
+      <p class="eyebrow r" style="--d:0">Quick question</p>
+      <h2 class="r" style="--d:1;font-size:clamp(40px,6.4vw,88px)">Who wants to<br><span class="c">fly</span> to school?</h2>
+      <button class="hand r" style="--d:3" data-act="q:hand">Raise your hand</button>
+      <p class="tally r" style="--d:4"><b id="hands">0</b> flying cars launched</p>
+    </div>
+  </section>
+
+  <section class="slide" data-code="01 / <b>Impact</b>" data-name="impact">
+    <div class="copy">
+      <p class="eyebrow r" style="--d:0">Big question</p>
+      <h2 class="r" style="--d:1">How can technology<br>change the <span class="c">world</span>?</h2>
+    </div>
+    <button class="tag r" style="--d:3" data-anchor="tl0" data-act="tl:0"><small>Long ago</small><span>The wheel</span></button>
+    <button class="tag r" style="--d:4" data-anchor="tl1" data-act="tl:1"><small>Then</small><span>Many inventions</span></button>
+    <button class="tag r" style="--d:5" data-anchor="tl2" data-act="tl:2"><small>Today</small><span>The laptop</span></button>
+    <button class="tag r" style="--d:6" data-anchor="tl3" data-act="tl:3"><small class="v">The key</small><span>Think big</span></button>
+  </section>
+
+  <section class="slide" data-code="02 / <b>The plan</b>" data-name="plan">
+    <div class="copy">
+      <p class="eyebrow r" style="--d:0">The plan</p>
+      <h2 class="r" style="--d:1">Two inventions of the <span class="c">future</span></h2>
+    </div>
+    <button class="tag big r" style="--d:3" data-anchor="plan0" data-act="go:4"><small>01</small><span>Flying cars</span><br><b class="pill">Open</b></button>
+    <button class="tag big r" style="--d:4" data-anchor="plan1" data-act="go:6"><small class="v">02</small><span>Smart homes</span><br><b class="pill">Open</b></button>
+  </section>
+
+  <section class="slide" data-code="03 / <b>Flying cars</b>" data-name="flying-cars">
+    <div class="copy">
+      <p class="eyebrow r" style="--d:0">Flying cars</p>
+      <h2 class="r" style="--d:1">How can we make <span class="c">flying cars</span>?</h2>
+      <div class="btns">
+        <button class="btn on r" style="--d:2" data-act="car:0"><small>01</small><span>Propellers</span><em>Today: spinning rotors lift the car</em></button>
+        <button class="btn vi r" style="--d:3" data-act="car:1"><small>02</small><span>A hovering device</span><em>Future: no rotors, it just floats</em></button>
+      </div>
+    </div>
+    <div class="tag plain r" style="--d:5" data-anchor="sky">MODEL: SKY-01 · drag to turn</div>
+  </section>
+
+  <section class="slide" data-code="04 / <b>Flying cars</b>" data-name="safer">
+    <div class="copy">
+      <p class="eyebrow r" style="--d:0">Flying cars</p>
+      <h2 class="r" style="--d:1">Why is it <span class="c">safer</span>?</h2>
+      <div class="btns">
+        <button class="btn r" style="--d:2" data-act="radar:0"><small>01</small><span>No traffic</span><em>Every car gets its own sky lane</em></button>
+        <button class="btn vi r" style="--d:3" data-act="radar:1"><small>02</small><span>No crashing</span><em>A safety bubble keeps cars apart</em></button>
+        <button class="btn r" style="--d:4" data-act="radar:2"><small>03</small><span>No U-turns</span><em>All cars flow one way</em></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-code="05 / <b>Smart homes</b>" data-name="smart-homes">
+    <div class="copy">
+      <p class="eyebrow v r" style="--d:0">Smart homes</p>
+      <h2 class="r" style="--d:1">How can <span class="v">smart homes</span> help you?</h2>
+      <div class="btns">
+        <button class="btn r" style="--d:2" data-act="home:0"><small>01</small><span>Eye recognition</span><em>Access: the door knows your eyes</em></button>
+        <button class="btn vi r" style="--d:3" data-act="home:1"><small>02</small><span>An iron door</span><em>Strong: it locks tight</em></button>
+        <button class="btn r" style="--d:4" data-act="home:2"><small>03</small><span>No burglars</span><em>Safe: a shield protects the house</em></button>
+      </div>
+    </div>
+    <div class="tag plain r" style="--d:5" data-anchor="scan"><b id="scanTxt">EYE SCANNER · READY</b></div>
+  </section>
+
+  <section class="slide center thanks" data-code="// END OF <b>TRANSMISSION</b>" data-name="thank-you">
+    <div class="copy">
+      <h1 class="r" style="--d:0">Thank <span class="c">you</span></h1>
+      <hr class="rule r" style="--d:1;margin-inline:auto">
+      <p class="eyebrow r" style="--d:2;margin-bottom:10px">Any questions?</p>
+      <p class="by r" style="--d:3">Daniel · Amazing Technology</p>
+      <div class="school r" style="--d:4"><img src="__LOGO__" alt="Bilingual Learning Schools"></div>
+    </div>
+  </section>
+</main>
+
+<div id="hint">← → keys or swipe · drag to look around · click objects</div>
+<nav id="nav" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <div id="dots"></div>
+  <span id="count">01 / 08</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="fs" aria-label="Full screen">⛶</button>
+</nav>
+<div id="bar"><i></i></div>
+<!--APP-->
+</body>
+</html>
